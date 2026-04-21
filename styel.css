@@ -1,0 +1,1668 @@
+*{
+margin: 0;
+padding: 0;
+font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+cursor: default !important;
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+
+.headr{
+       width: 100%;
+       height: 55px;
+       background-color: #132440;
+       position: fixed;
+       z-index: 1000;
+}
+
+.header-brand{
+       color: #132440;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       font-style: oblique;
+       margin-left: 1350px;
+       margin-top: 1px;
+       border: 2px solid #FDB5CE;
+       width: 190px;
+       height: 43px;
+       background-color: #FDB5CE;
+       padding-bottom: 5px;
+       padding-left: 20px;
+}
+
+.header-list{
+       list-style: none;
+       margin-top: -33px;
+       margin-left: 550px;
+}
+
+.header-list li{
+       display: inline-block;
+       margin-left: 25px;
+       font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+       margin-top: 3px;
+}
+
+.header-list li a{
+       text-decoration: none;
+       color: white;
+}
+
+.text-search{
+       z-index: 2;
+       height: 25px;
+       width: 200px;
+       border: 0;
+       border-radius: 20px;
+       margin-left: 50px;
+       position: relative;
+       padding-left: 35px;
+}
+
+#ico-home{
+       z-index: 1;
+       color: #ffffff;
+       font-size: 25px;
+       margin-left: 20px;
+       margin-top: -25px;
+}
+
+#ico-search{
+       z-index: 5;
+       margin-left: -190px;
+       position: absolute;
+       margin-top: 4px;
+}
+
+.contenar-search{
+       margin-top: -20px;
+       margin-left: 25px;
+}
+
+/* ============================================
+   SECTION 1 - HERO
+   ============================================ */
+
+.section1{
+       position: relative;
+}
+
+.section1-menu{
+       position: absolute;
+       width: 130px;
+       height: 0px;
+       margin-left: -10px;
+       margin-top: 9px;
+       border: 2px solid #132440;
+       border-radius: 15px;
+       background-color: #16476A;
+       text-align: center;
+       opacity: 0;
+       overflow: hidden;
+       z-index: 1000000;
+}
+
+.li4:hover .section1-menu{
+       position: absolute;
+       width: 130px;
+       height: 150px;
+       opacity: 1;
+       border: 2px solid #FDB5CE;
+       transition: 0.5s;
+}
+
+.story, .team, .careers{
+       margin-top: 19px;
+       border: 1px solid rgba(0, 0, 0, 0.267);
+       height: 20px;
+       background-color: rgba(255, 255, 255, 0.103);
+       border-radius: 10px;
+       width: 100px;
+       margin-left: 12px;
+
+}
+
+.story:hover, .team:hover, .careers:hover{
+       font-size: 20px;
+       transition: 0.3s;
+       color: #FDB5CE;
+       width: 105px;
+       margin-left: 12px;
+}
+
+.li1::after, .li2::after, .li3::after, .li4::after, .li5::after, .li6::after, .li7::after{
+       position: absolute;
+       content: "";
+       width: 0px;
+       height: 3.5px;
+       background-color: #FDB5CE;
+       margin-left: -80px;
+       border-radius: 2px;
+       margin-top: 22px;
+}
+
+.li2::after{
+       margin-left: -56px;
+}
+
+.li3::after{
+       margin-left: -85px;
+}
+
+.li4::after{
+       margin-left: -76px;
+}
+
+.li5::after{
+       margin-left: -83px;
+}
+
+.li6::after{
+       margin-left: -72px;
+}
+
+.li7::after{
+       margin-left: -48px;
+}
+
+.li1:hover::after, .li2:hover::after, .li3:hover::after, .li4:hover::after, .li5:hover::after, .li6:hover::after, .li7:hover::after{
+       content: "";
+       width: 82px;
+       height: 3.5px;
+       transition: 0.4s;
+}
+
+.li2:hover::after {
+       width: 57px;
+}
+
+.li3:hover::after {
+       width: 85px;
+}
+
+.li4:hover::after {
+       width: 79px;
+}
+
+.li5:hover::after {
+       width: 83px;
+}
+
+.li6:hover::after {
+       width: 75px;
+}
+
+.li7:hover::after {
+       width: 50px;
+}
+
+.menu-line, .menu-line2, .menu-line3{
+       width: 0px;
+       height: 3.5px;
+       background-color: #3B9797;
+       position: absolute;
+       left: 21px;
+       border-radius: 15px;
+       margin-top: -82px;
+}
+
+.story:hover ~ .menu-line {
+       width: 88px;
+       transition: 0.4s;
+}
+
+.team:hover ~ .menu-line2 {
+       width: 88px;
+       transition: 0.4s;
+}
+
+.careers:hover ~ .menu-line3 {
+       width: 88px;
+       transition: 0.4s;
+}
+
+.menu-line2{
+       margin-top: -43px;
+}
+
+.menu-line3{
+       margin-top: 0px;
+}
+
+.section1 img{
+       width: 100%;
+       height: 100vh;
+}
+
+.section1-content{
+       text-align: center;
+       width: 950px;
+       height: 180px;
+       margin-top: -250px;
+       margin-left: 410px;
+       position: absolute;
+       border-radius: 30px;
+       background-color: rgba(19, 36, 64, 0.75);
+}
+
+.section1-h1, .section1-p1{
+       padding-top: 5px;
+       font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+       color: #ffffffdc;
+}
+
+.learn-but1, .git-but2{
+       margin-top: 15px;
+       width: 150px;
+       height: 40px;
+       border-radius: 20px;
+       background-color: #FDB5CE;
+       color: #132440;
+       border: 0;
+       cursor: pointer;
+       transition: 0.2s;
+}
+
+.git-but2:hover, .learn-but1:hover{
+       margin-top: 15px;
+       width: 155px;
+       height: 42px;
+       border-radius: 20px;
+       background-color: #132440;
+       border: 2px solid #FDB5CE;
+       transition: 0.2s;
+       font-size: 15px;
+       color: #FDB5CE;
+}
+
+/* ============================================
+   SECTION 2 - FEATURES/CARDS
+   ============================================ */
+
+.welcome{
+       text-align: center;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       margin-top: 50px;
+       margin-left: 40px;
+}
+
+.welcome::after{
+       content: "";
+       width: 150px;
+       height: 5px;
+       background-color: #3B9797;
+       position: absolute;
+       margin-left: -260px;
+       margin-top: 50px;
+       border-radius: 100px;
+       transition: 0.5s;
+}
+
+.welcome:hover::after{
+       width: 385px;
+       margin-left: -380px;
+       transition: 0.5s;
+}
+
+.section2{
+       text-align: center;
+       height: 100vh;
+       position: relative;
+}
+
+#ico-hammer, #ico-usb, #ico-award{
+       font-size: 40px;
+       margin-top: 30px;
+       color: #3B9797;
+       position: absolute;
+       margin-left: -18px;
+       transition: 0.1s;
+       cursor: pointer;
+}
+
+#ico-hammer, #ico-usb {
+       margin-left: -22px;
+}
+
+#ico-usb {
+       margin-left: -25px;
+}
+
+#ico-hammer:hover, #ico-usb:hover, #ico-award:hover{
+       font-size: 50px;
+       margin-top: 21px;
+       color: #FDB5CE;
+       transition: 0.2s;
+}
+
+.section2-card1, .section2-card2, .section2-card3{
+       height: 500px;
+       width: 400px;
+       border: 2px solid #16476A;
+       margin-left: 50px;
+       display: inline-block;
+       margin-top: 50px;
+       border-radius: 20px;
+       position: relative;
+       z-index: 1;
+}
+
+.section2-card1::after, .section2-card2::after, .section2-card3::after{
+       content: "";
+       position: absolute;
+       top: 0;
+       left: 0;
+       width: 0;
+       height: 0;
+       background-color: rgba(19, 36, 64, 0.9);
+       border-radius: 20px;
+       transition: 0.5s;
+       z-index: -1;
+       border: 2px solid #16476A;
+}
+
+.section2-card1:hover::after, .section2-card2:hover::after, .section2-card3:hover::after{
+       height: 100%;
+       width: 100%;
+}
+
+.section2-card1:hover .h1-built, .section2-card2:hover .h1-smart, .section2-card3:hover .h1-global{
+       color: #ffffff;
+       transition: 0.5s;
+}
+
+.h1-built, .h1-smart, .h1-global{
+       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       margin-top: 100px;
+       color: #132440;
+       font-size: 24px;
+}
+
+.p-quality, .p-usb, .p-warranty{
+       position: absolute;
+       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       margin-top: 70px;
+       color: #16476A;
+       transition: 0.5s;
+       width: 350px;
+       margin-left: 27px;
+}
+
+.section2-card1:hover .p-quality, .section2-card2:hover .p-usb, .section2-card3:hover .p-warranty{
+       color: rgba(255, 255, 255, 0.9);
+}
+
+.card1-but, .card2-but, .card3-but{
+       position: absolute;
+       transition: 0.5s;
+       margin-top: 250px;
+       width: 150px;
+       height: 40px;
+       border: 0;
+       border-radius: 20px;
+       background-color: #132440;
+       color: #ffffff;
+       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       cursor: pointer;
+}
+
+.section2-card1:hover .card1-but, .section2-card2:hover .card2-but, .section2-card3:hover .card3-but{
+       background-color: #FDB5CE;
+       transition: 0.5s;
+       color: #132440;
+}
+
+.card1-but:hover, .card2-but:hover, .card3-but:hover{
+       transition: 0.3s;
+       background-color: #132440;
+       color: #FDB5CE;
+       border: 1px solid #132440;
+}
+
+.card1-but{
+       margin-left: -71px;
+}
+
+.card2-but{
+       margin-left: -71px;
+}
+
+.card3-but{
+       margin-left: -71px;
+}
+
+/* ============================================
+   SECTION 3 - PORTFOLIO/GALLERY
+   ============================================ */
+
+.section3-welcome{
+       padding-top: 50px;
+       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       font-size: 36px;
+       color: #132440;
+}
+
+.section3-welcome::after{
+       content: "";
+       position: absolute;
+       width: 0px;
+       height: 4.5px;
+       background-color: #FDB5CE;
+       border-radius: 15px;
+       margin-top: 50px;
+       margin-left: -410px;
+       transition: 0.5s;
+}
+
+.section3-welcome:hover::after{
+       width: 400px;
+       transition: 1s;
+}
+
+.section3{
+       width: 100%;
+       height: 100vh;
+       background-color: rgba(0, 0, 0, 0.164);
+       text-align: center;
+}
+
+.section3-contenar1{
+       text-align: center;
+       margin-top: 20px;
+       padding-top: 15px;
+}
+
+.section3-contenar2{
+       text-align: center;
+       margin-top: 5px;
+}
+
+.section3-card1, .section3-card2, .section3-card3, .section3-card4, .section3-card5, .section3-card6{
+       width: 350px;
+       height: 250px;
+       border: 0;
+       display: inline-block;
+       margin: 15px;
+       position: relative;
+       text-align: center;
+}
+
+.contenar-content1, .contenar-content2, .contenar-content5, .contenar-content6{
+       margin-top: -160px;
+       position: absolute;
+       text-align: center;
+       margin-left: 110px;
+       color: #ffffff;
+       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       z-index: 500;
+       opacity: 0;
+       transition: 0.3s;
+}
+
+.contenar-content3, .contenar-content4{
+       margin-top: -160px;
+       position: absolute;
+       text-align: center;
+       margin-left: 110px;
+       color: #ffeeee;
+       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       opacity: 0;
+       transition: 0.3s;
+       z-index: 10000;
+}
+
+.contenar-content5{
+       margin-top: -160px;
+       position: absolute;
+       text-align: center;
+       margin-left: 80px;
+       color: #ffffff;
+       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       opacity: 0;
+       transition: 0.3s;
+}
+.contenar-content6{
+       margin-left: 105px;
+}
+.contenar-content4{
+       margin-left: 95px;
+}
+.contenar-content3{
+       margin-left: 95px;
+}
+.contenar-content2{
+       margin-left: 100px;
+}
+
+.section3-card1::after, .section3-card2::after, .section3-card3::after, .section3-card4::after, .section3-card5::after, .section3-card6::after{
+       content: "";
+       position: absolute;
+       width: 100%;
+       height: 100%;
+       background-color: rgba(19, 36, 64, 0.85);
+       z-index: 1;
+       margin-left: -350px;
+       opacity: 0;
+       transition: 0.3s;
+}
+
+#like-ico, #thumbs-ico{
+       font-size: 25px;
+       margin-top: 20px;
+       margin-left: 6px;
+       color: #FDB5CE;
+       cursor: pointer;
+}
+
+.img-card1, .img-card2, .img-card3, .img-card4, .img-card5, .img-card6{
+       width: 350px;
+       height: 250px;
+}
+
+.section3-card1:hover::after, .section3-card2:hover::after, .section3-card3:hover::after, .section3-card4:hover::after, .section3-card5:hover::after, .section3-card6:hover::after{
+       opacity: 1;
+}
+
+.section3-card1:hover .contenar-content1, .section3-card2:hover .contenar-content2, .section3-card3:hover .contenar-content3, .section3-card4:hover .contenar-content4, .section3-card5:hover .contenar-content5, .section3-card6:hover .contenar-content6{
+       opacity: 1;
+}
+
+#like-ico:active{
+       color: #ff0101;
+}
+
+/* ============================================
+   SECTION 4 - SERVICES
+   ============================================ */
+
+.section4{
+       width: 100%;
+       height: 100vh;
+       background-color: #2a2a2a;
+       text-align: center;
+       position: relative;
+
+}
+
+.section4-welcome{
+       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       padding-top: 80px;
+       color: #ffffff;
+       text-align: center;
+       font-size: 36px;
+}
+
+.section4-welcome::after{
+       content: "";
+       position: absolute;
+       background-color: #3B9797;
+       width: 0px;
+       height: 3.5px;
+       border-radius: 30px;
+       margin-top: 55px;
+       margin-left: -235px;
+       transition: 0.5s;
+}
+
+
+.section4-welcome:hover::after, .section4-welcome:hover::before{
+       width: 220px;
+       height: 3.5px;
+}
+
+.section4-contenar1, .section4-contenar2{
+       display: inline-block;
+       margin-left: -29px;
+}
+
+.section4-card1, .section4-card2, .section4-card3, .section4-card4, .section4-card5, .section4-card6{
+       width: 300px;
+       height: 200px;
+       border: 2px solid #3B9797;
+       display: inline-block;
+       margin-left: 30px;
+       color: #ffffff;
+       margin-top: 60px;
+       border-radius: 20px;
+       text-align: left;
+       padding-top: 15px;
+       position: relative;
+}
+
+.section4-card1::after, .section4-card2::after, .section4-card3::after, .section4-card4::after, .section4-card5::after, .section4-card6::after{
+       content: "";
+       position: absolute;
+       width: 0px;
+       height: 0px;
+       border-radius: 20px;
+       background-color: rgba(19, 36, 64, 0.85);
+       z-index: 1;
+       opacity: 0;
+       transition: 0.5s;
+       left: 0;
+       top: 0;
+}
+
+.section4-card1:hover::after, .section4-card2:hover::after, .section4-card3:hover::after, .section4-card4:hover::after, .section4-card5:hover::after, .section4-card6:hover::after{
+       opacity: 1;
+       width: 300px;
+       height: 215px;
+}
+
+.section4-card1-content, .section4-card2-content, .section4-card3-content, .section4-card4-content, .section4-card5-content, .section4-card6-content{
+       position: absolute;
+       width: 300px;
+       height: 200px;
+       padding-top: 20px;
+       z-index: 100;
+}
+
+#section4-ico{
+       font-size: 30px;
+       margin-top: -10px;
+       float: left;
+       margin-left: 5px;
+       border-radius: 50%;
+       width: 50px;
+       height: 35px;
+       text-align: center;
+       padding-top: 12px;
+       background-color: #3B9797;
+       color: #ffffff;
+       transition: 0.3s;
+       position: absolute;
+}
+
+.section4-card1 h1, .section4-card2 h1, .section4-card3 h1, .section4-card4 h1, .section4-card5 h1, .section4-card6 h1{
+       padding-top: 10px;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       font-size: 20px;
+       margin-left: 70px;
+}
+
+.section4-card1 p, .section4-card2 p, .section4-card3 p, .section4-card4 p, .section4-card5 p, .section4-card6 p{
+       padding-top: 10px;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       font-size: 20px;
+       float: right;
+       margin-left: 70px;
+}
+
+#Section4-ico:hover{
+       background-color: #FDB5CE;
+       color: #132440;
+       font-size: 35px;
+       width: 55px;
+       height: 40px;
+}
+
+/* ============================================
+   SECTION 5 - TESTIMONIALS
+   ============================================ */
+
+.section5{
+       margin-top: 130px;
+       height: 100vh;
+       width: 100%;
+       background-color: #132440;
+       position: relative;
+}
+
+.section5-content{
+       position: absolute;
+       margin-top: 150px;
+       width: 700px;
+       color: #ffeeee;
+       text-align: left;
+
+}
+.section5-welcom{
+       margin-left: 100px;
+}
+.section5-loin{
+       width: 150px;
+       height: 3.5px;
+       background-color: #3B9797;
+       margin-left: 100px;
+       margin-top: 3px;
+}
+.believe{
+       margin-left: 100px;
+}
+.section5-content2{
+       margin-left: 150px;
+       z-index: 1;
+       position: relative;
+}
+
+#section5-ico1, #section5-ico2, #section5-ico3, #section5-ico4{
+       z-index: 1000;
+       position: absolute;
+       margin-left: -35px;
+       color: #3B9797;
+       font-size: 24px;
+}
+
+#section5-ico2, #section5-ico3, #section5-ico4{
+       margin-top: 15px;
+}
+
+.section5-content2 p{
+       margin-top: 15px;
+}
+
+.section5-product{
+       width: 450px;
+       height: 600px;
+       background-image: url(../images/img1.jpeg);
+       margin-left: 1150px;
+       position: relative;
+       top: 130px;
+       background-repeat: no-repeat;
+       background-position: center;
+       background-size: cover;
+       border-radius: 20px;
+}
+
+.section5-radio{
+       position: relative;
+}
+
+.section5-radio1, .section5-radio2, .section5-radio3{
+       width: 12px;
+       height: 12px;
+       border-radius: 50%;
+       cursor: pointer;
+}
+
+.section5-radio1{
+       position: absolute;
+       margin-top: 740px;
+       margin-left: 1400px;
+       background-color: #f1f1f1;
+}
+
+.section5-radio2{
+       position: absolute;
+       margin-top: 740px;
+       margin-left: 1380px;
+       background-color: #ffffff;
+}
+
+.section5-radio3{
+       position: absolute;
+       margin-top: 740px;
+       margin-left: 1360px;
+       background-color: #3B9797;
+}
+
+.section5-radio2:hover, .section5-radio1:hover{
+       background-color: #eb8bad;
+}
+
+/* ============================================
+   SECTION 6 - STATS
+   ============================================ */
+
+.section6{
+       width: 100%;
+       height: 100vh;
+}
+
+.section6-img{
+       margin-top: 100px;
+       width: 100%;
+       height: 400px;
+       background-image: url(../images/img10.jpeg);
+       background-repeat: no-repeat;
+       background-attachment: fixed;
+       background-position: center;
+       background-size: cover;
+       position: relative;
+}
+
+.section6-overlay{
+       position: absolute;
+       width: 100%;
+       height: 100%;
+       background-color: rgba(0, 0, 0, 0.301);
+       z-index: 1;
+}
+
+.section6-ico{
+       position: absolute;
+       font-size: 60px;
+       color: #FDB5CE;
+       margin-top: 180px;
+       z-index: 1000;
+       margin-left: 480px;
+}
+
+#section6-ico2{
+       margin-left: 200px;
+}
+
+#section6-ico3{
+       margin-left: 150px;
+}
+
+#section6-ico4{
+       margin-left: 150px;
+}
+
+.section6-text1, .section6-text2, .section6-text3, .section6-text4{
+       font-size: 10px;
+       position: absolute;
+       color: #ffffff;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.section6-text1{
+       margin-left: -35px;
+}
+
+.section6-text2{
+       margin-left: 250px;
+}
+
+.section6-text3{
+       margin-left: 471px;
+}
+
+.section6-text4{
+       margin-left: 625px;
+       width: 300px;
+}
+
+/* ============================================
+   SECTION 7 - PRICING
+   ============================================ */
+
+.section7{
+       width: 100%;
+       height: 100vh;
+       background-color: #888484b7;
+       position: relative;
+       z-index: 1;
+}
+
+.section7-welcom1{
+       margin-top: 30px;
+       position: absolute;
+       margin-left: 700px;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       font-size: 36px;
+       color: #132440;
+
+}
+
+.section7-welcom1::after{
+       content: "";
+       width: 250px;
+       height: 4.5px;
+       background-color: #3B9797;
+       position: absolute;
+       margin-top: 50px;
+       margin-left: -320px;
+}
+
+.section7-contenar-card{
+       margin-left: 250px;
+}
+
+.section7-card1, .section7-card2, .section7-card3{
+       position: absolute;
+       width: 310px;
+       height: 550px;
+       border: 2px solid #3B9797;
+       margin-left: 100px;
+       margin-top: 120px;
+       border-radius: 20px;
+       background-color: white;
+       padding: 15px;
+       text-align: center;
+}
+
+.section7-card2{
+       margin-left: 500px;
+}
+
+.section7-card3{
+       margin-left: 900px;
+}
+
+.section7-LITE, .section7-PRO, .section7-ELITE{
+       font-size: 25px;
+       margin-top: 15px;
+       color: #132440;
+       font-weight: 600;
+}
+
+.section7-radio1, .section7-radio2, .section7-radio3{
+       width: 120px;
+       height: 120px;
+       border-radius: 50%;
+       border: 1px solid #3B9797;
+       margin-left: 95px;
+       margin-top: 35px;
+       background-color: #f5f5f5;
+}
+
+.section7-radio3{
+       margin-left: 95px;
+}
+
+.section7-radio2{
+       margin-left: 95px;
+}
+
+.section7-UNIT1{
+       font-size: 30px;
+       color: #132440;
+
+}
+
+.section7-price1, .section7-price2, .section7-price3{
+       font-size: 40px;
+       margin-top: 15px;
+       color: #3B9797;
+       font-weight: bold;
+}
+
+.section7-UNIT1, .section7-UNIT2, .section7-UNIT3{
+       font-size: 25px;
+       margin-top: 5px;
+}
+
+.section7-Ultra, .section7-Herd, .section7-Premium{
+       font-size: 20px;
+       margin-top: 20px;
+       color: #16476A;
+}
+
+.section7-Carry, .section7-Built, .section7-Storage{
+       font-size: 20px;
+       margin-top: 20px;
+       color: #16476A;
+}
+
+.section7-Spinner, .section7-TAS, .section7-Global{
+       margin-top: 20px;
+       font-size: 20px;
+       color: #16476A;
+}
+
+.section7-but1, .section7-but2, .section7-but3{
+       margin-top: 60px;
+       width: 150px;
+       height: 40px;
+       border-radius: 20px;
+       background-color: #3B9797;
+       color: white;
+       border: 0;
+       cursor: pointer;
+       transition: 0.3s;
+}
+
+.section7-but1:hover, .section7-but2:hover, .section7-but3:hover{
+       background-color: #FDB5CE;
+       color: #132440;
+}
+
+/* ============================================
+   SECTION 8 - TESTIMONIALS/PEOPLE
+   ============================================ */
+
+.section8{
+       width: 100%;
+       height: 100vh;
+}
+
+.section8-img{
+       margin-top: 150px;
+       width: 100%;
+       height: 400px;
+       background-image: url(../images/section8.jpeg);
+       background-repeat: no-repeat;
+       background-attachment: fixed;
+       background-position: center;
+       background-size: cover;
+       position: relative;
+}
+
+.section8-model1{
+       z-index: 1;
+       position: absolute;
+       width: 100px;
+       height: 100px;
+       background-image: url(../images/model1.jpeg);
+       background-size: cover;
+       border-radius: 50%;
+       margin-top: 150px;
+       margin-left: 210px;
+       border: 3px solid #3B9797;
+}
+
+.section8-model2{
+       z-index: 2;
+       position: absolute;
+       width: 100px;
+       height: 100px;
+       background-image: url(../images/model2.jpeg);
+       background-size: cover;
+       border-radius: 50%;
+       margin-top: 150px;
+       margin-left: 810px;
+       border: 3px solid #3B9797;
+}
+
+.section8-omer{
+       font-size: 22px;
+       position: absolute;
+       margin-top: 180px;
+       margin-left: 320px;
+       color: #132440;
+       font-weight: bold;
+}
+
+.section8-business{
+       font-size: 15px;
+       position: absolute;
+       margin-top: 210px;
+       margin-left: 320px;
+       color: #16476A;
+       font-weight: bold;
+}
+
+.section8-top{
+       width: 380px;
+       font-size: 15px;
+       position: absolute;
+       margin-top: 260px;
+       margin-left: 215px;
+       color: #000000;
+       font-weight: bold;
+       text-align: center;
+}
+
+.section8-Sarah{
+       font-size: 22px;
+       position: absolute;
+       margin-top: 180px;
+       margin-left: 920px;
+       color: #132440;
+       font-weight: bold;
+}
+
+.section8-Traveler{
+       font-size: 15px;
+       position: absolute;
+       margin-top: 210px;
+       margin-left: 920px;
+       color: #16476A;
+       font-weight: bold;
+}
+
+.section8-bags{
+       width: 445px;
+       font-size: 15px;
+       position: absolute;
+       margin-top: 260px;
+       margin-left: 820px;
+       color: #000000;
+       font-weight: bold;
+       text-align: center;
+}
+.section8-cintenar{
+       margin-left: 200px;
+}
+
+/* ============================================
+   SECTION 9 - TEAM
+   ============================================ */
+
+.section9{
+       width: 100%;
+       height: 100vh;
+       background-color: rgba(0, 0, 0, 0.178);
+}
+
+.section9-welcom{
+       padding-top: 100px;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       font-size: 36px;
+       color: #132440;
+       text-align: center;
+}
+
+.section9-line{
+       width: 90px;
+       height: 4.5px;
+       background-color: #3B9797;
+       border-radius: 25px;
+       margin-left: 860px;
+       margin-top: 3px;
+}
+
+.contenar-team{
+       margin-top: 70px;
+}
+
+/* Card 1 */
+.section9-card1{
+       width: 300px;
+       height: 350px;
+       background-color: rgba(19, 36, 64, 0.08);
+       display: inline-block;
+       position: relative;
+       border-radius: 25px;
+       margin: 20px;
+}
+
+.section9-card1::after{
+       content: "";
+       position: absolute;
+       width: 100%;
+       height: 0;
+       background-color: rgba(19, 36, 64, 0.85);
+       z-index: 5;
+       border-radius: 25px;
+       margin-left: -150px;
+       opacity: 0;
+       transition: 0.5s;
+}
+
+.section9-card1:hover::after {
+       opacity: 1;
+       height: 100%;
+}
+
+#card1-facebook, #card1-in, #card1-twitter{
+       padding-top: 8px;
+       position: absolute;
+       margin-top: 150px;
+       z-index: 1000;
+       color: #FDB5CE;
+       font-size: 30px;
+       border: 1px solid #3B9797;
+       width: 40px;
+       height: 40px;
+       border-radius: 15px;
+       cursor: pointer;
+}
+
+#card1-facebook{
+       margin-left: -50px;
+}
+
+#card1-twitter{
+       margin-left: 50px;
+}
+
+.cintenar-ico{
+       margin-left: -35px;
+       visibility: hidden;
+}
+
+.section9-card1:hover .cintenar-ico{
+       visibility: visible;
+}
+
+.section9-member1{
+       position: absolute;
+       width: 250px;
+       height: 250px;
+       background-image: url(../images/team1.jpeg);
+       background-size: cover;
+       margin-left: 22px;
+       margin-top: 20px;
+       border: 3px solid #3B9797;
+}
+
+/* Card 2 */
+.section9-card2{
+       width: 300px;
+       height: 350px;
+       background-color: rgba(19, 36, 64, 0.08);
+       display: inline-block;
+       margin: 20px;
+       position: relative;
+       border-radius: 25px;
+}
+
+.section9-card2::after{
+       content: "";
+       position: absolute;
+       width: 100%;
+       height: 0;
+       background-color: rgba(19, 36, 64, 0.85);
+       z-index: 5;
+       border-radius: 25px;
+       margin-left: -150px;
+       opacity: 0;
+       transition: 0.5s;
+}
+
+.section9-card2:hover::after{
+       opacity: 1;
+       height: 100%;
+}
+
+#card2-facebook, #card2-in, #card2-twitter{
+       padding-top: 8px;
+       position: absolute;
+       margin-top: 150px;
+       z-index: 1000;
+       color: #FDB5CE;
+       font-size: 30px;
+       border: 1px solid #3B9797;
+       width: 40px;
+       height: 40px;
+       border-radius: 15px;
+       cursor: pointer;
+}
+
+#card2-facebook{
+       margin-left: -50px;
+}
+
+#card2-twitter{
+       margin-left: 50px;
+}
+
+.cintenar2-ico{
+       margin-left: -35px;
+       visibility: hidden;
+}
+
+.section9-card2:hover .cintenar2-ico{
+       visibility: visible;
+}
+
+.section9-member2{
+       position: absolute;
+       width: 250px;
+       height: 250px;
+       background-image: url(../images/team2.jpeg);
+       background-size: cover;
+       margin-left: 25px;
+       margin-top: 20px;
+       border: 3px solid #3B9797;
+}
+
+/* Card 3 */
+.section9-card3{
+       width: 300px;
+       height: 350px;
+       background-color: rgba(19, 36, 64, 0.08);
+       display: inline-block;
+       margin: 20px;
+       border-radius: 25px;
+}
+
+.section9-card3::after{
+       content: "";
+       position: absolute;
+       width: 300px;
+       height: 0px;
+       background-color: rgba(19, 36, 64, 0.85);
+       z-index: 5;
+       border-radius: 25px;
+       margin-left: -150px;
+       opacity: 0;
+       transition: 0.5s;
+}
+
+.section9-card3:hover::after{
+       opacity: 1;
+       height: 350px;
+}
+
+#card3-facebook, #card3-in, #card3-twitter{
+       padding-top: 8px;
+       position: absolute;
+       margin-top: 150px;
+       z-index: 1000;
+       color: #FDB5CE;
+       font-size: 30px;
+       border: 1px solid #3B9797;
+       width: 40px;
+       height: 40px;
+       border-radius: 15px;
+       cursor: pointer;
+}
+
+#card3-facebook{
+       margin-left: -50px;
+}
+
+#card3-twitter{
+       margin-left: 50px;
+}
+
+.cintenar3-ico{
+       margin-left: -35px;
+       visibility: hidden;
+}
+
+.section9-card3:hover .cintenar3-ico{
+       visibility: visible;
+}
+
+.section9-member3{
+       position: absolute;
+       width: 250px;
+       height: 250px;
+       background-image: url(../images/team3.jpeg);
+       background-size: cover;
+       margin-left: 25px;
+       margin-top: 20px;
+       border: 3px solid #3B9797;
+}
+
+.member1-name, .member2-name, .member3-name{
+       position: absolute;
+       font-size: 20px;
+       margin-left: 120px;
+       margin-top: 280px;
+       color: #132440;
+       font-weight: bold;
+}
+
+.member2-name{
+       margin-left: 130px;
+}
+
+.member3-name{
+       margin-left: 125px;
+}
+
+.member1-Founder, .member2-Lead, .member3-Head{
+       position: absolute;
+       font-size: 15px;
+       z-index: 1;
+       color: #3B9797;
+       font-weight: 600;
+}
+
+.member1-Founder{
+       margin-left: 100px;
+       margin-top: 310px;
+}
+
+.member2-Lead{
+       margin-left: 80px;
+       margin-top: 310px;
+}
+
+.member3-Head{
+       margin-left: 95px;
+       margin-top: 310px;
+}
+
+/* ============================================
+   SECTION 10 - PRODUCTS
+   ============================================ */
+
+.section10{
+       width: 100%;
+       height: 100vh;
+       background-color: white;
+}
+
+.section10-welcom{
+       margin-top: 80px;
+       font-size: 35px;
+       color: #132440;
+       text-align: center;
+       font-weight: bold;
+}
+
+.section10-line{
+       width: 100px;
+       height: 4.5px;
+       background-color: #3B9797;
+       margin-left: 850px;
+       margin-top: 10px;
+}
+
+.section10-contenar-card{
+       margin-top: 50px;
+       text-align: center;
+}
+
+.section10-card1, .section10-card2, .section10-card3{
+       width: 350px;
+       height: 450px;
+       border: 1px solid #16476A;
+       display: inline-block;
+       position: relative;
+       border-radius: 25px;
+       margin: 20px;
+}
+
+.section10-card1::after, .section10-card2::after, .section10-card3::after{
+       content: "";
+       position: absolute;
+       width: 350px;
+       height: 0px;
+       background-color: rgba(19, 36, 64, 0.7);
+       border-radius: 25px;
+       margin-left: -175px;
+       border: 1px solid #16476A;
+       opacity: 0;
+       transition: 0.5s;
+}
+
+.section10-card1:hover::after, .section10-card2:hover::after, .section10-card3:hover::after{
+       opacity: 1;
+       height: 450px;
+}
+
+.section10-img1, .section10-img2, .section10-img3{
+       position: absolute;
+       width: 250px;
+       height: 250px;
+       background-size: cover;
+       margin-left: 50px;
+       margin-top: 25px;
+       border-radius: 25px;
+       z-index: 1;
+}
+
+.section10-img1{
+       background-image: url(../images/section10.jpeg);
+}
+
+.section10-img2{
+       background-image: url(../images/section10\(2\).jpeg);
+}
+
+.section10-img3{
+       background-image: url(../images/section10\(3\).jpeg);
+}
+
+.Organize, .Save, .Protect{
+       position: absolute;
+       color: #132440;
+       margin-top: 260px;
+       font-size: 18px;
+       font-weight: 600;
+}
+ .Save{
+       margin-left: 110px;
+ }
+  .Protect{
+       margin-left: 200px;
+ }
+
+
+.Strength, .Durability, .Soft{
+       position: absolute;
+       color: #132440;
+       margin-top: 260px;
+       font-size: 18px;
+       font-weight: 600;
+}
+
+  .Durability{
+       margin-left: 110px;
+ }
+   .Soft{
+       margin-left:225px;
+ }
+.Large, .Medium, .Small{
+       position: absolute;
+       color: #132440;
+       margin-top: 260px;
+       font-size: 18px;
+       font-weight: 600;
+}
+
+  .Medium{
+       margin-left: 100px;
+ }
+   .Small{
+       margin-left: 200px;
+ }
+
+
+
+#section10-card1-ico1, #section10-card1-ico2, #section10-card1-ico3, #section10-card2-ico1, #section10-card2-ico2, #section10-card2-ico3, #section10-card3-ico1, #section10-card3-ico2, #section10-card3-ico3{
+       position: absolute;
+       font-size: 20px;
+       color: #3B9797;
+       margin-top: 255px;
+       border: 1px solid #3B9797;
+       padding: 2px;
+       border-radius: 4px;
+}
+#section10-card1-ico1{
+       margin-left: 110px;
+}
+#section10-card1-ico2{
+       margin-left: -90px;
+}
+#section10-card1-ico3{
+       margin-left: 17px;
+}
+/*---------------------------------------------------------------------------------------------*/
+#section10-card2-ico1{
+       margin-left: 140px;
+}
+#section10-card2-ico2{
+       margin-left: -100px;
+}
+#section10-card2-ico3{
+       margin-left: 20px;
+}
+/*----------------------------------------------------------------------------------------------*/
+#section10-card3-ico1{
+       margin-left: 110px;
+}
+#section10-card3-ico2{
+       margin-left: -90px;
+}
+#section10-card3-ico3{
+       margin-left: 10px;
+}
+
+/* ============================================
+   SECTION 11 - FOOTER
+   ============================================ */
+
+.siction11{
+       margin-top: 120px;
+       width: 100%;
+       height: 70vh;
+       background-color: #132440;
+       position: relative;
+       padding: 40px;
+       text-align: center;
+}
+
+.siction11-dashbord{
+       position: absolute;
+       width: 200px;
+       height: 200px;
+       background-image: url(../images/dashbord.png);
+       background-size: cover;
+       border-radius: 25px;
+       margin-left: 750px;
+       margin-top: 40px;
+}
+
+#siction11-ico{
+       font-size: 40px;
+       color: #FDB5CE;
+       border: 1px solid #3B9797;
+       border-radius: 15px;
+       padding-top: 10px;
+       width: 50px;
+       height: 50px;
+       margin-top: 250px;
+       transition: 0.3s;
+       background-color: transparent;
+}
+
+#siction11-ico:hover{
+       background-color: #3B9797;
+       color: white;
+}
+
+.contenar-ico{
+       margin-left: 50px;
+}
+
+.copyright-text {
+       text-align: center;
+       font-size: 14px;
+       color: rgba(255, 255, 255, 0.6);
+       margin-top: 20px;
+       text-transform: uppercase;
+       margin-left: 50px;}
+
+.section10-pro,.section10-Impact,.section10-Sizes{
+       position: absolute;
+       font-size: 20px;
+       margin-top: 300px;
+       margin-left: 40px;
+       color: #2a2a2a;
+}
+.section10-Sizes{
+       margin-left: 60px;
+}
+
+.section10-Designed,.section10-Made,.section10-versatile{
+      position: absolute;
+       margin-top: 330px;
+       width: 300px;
+       margin-left: -24px;
+       font-weight: bold;
+}
+.more{
+       width: 130px;
+       height: 30px;
+       border-radius: 20px;
+       background-color: #3B9797;
+       color: white;
+       border: 0;
+       transition: 0.3s;
+       margin-top: 380px;
+}
+
+.more:hover{
+       border-radius: 20px;
+       background-color: #132440;
+       border: 2px solid #FDB5CE;
+       transition: 0.2s;
+       color: #FDB5CE;}
+
+.contenar-ico{
+       margin-left: -100px;
+}
+
+.copyright-text{
+         margin-left: -100px;     
+}
