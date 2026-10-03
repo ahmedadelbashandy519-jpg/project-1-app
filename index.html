@@ -1,477 +1,623 @@
-<html>
-      <title>project1</title>
-      <link rel="stylesheet" href="css/styel.css">
-      <link rel="stylesheet" href="css/all.css">
-      <meta charset="UTF">
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0756c9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="إسلام بشندي - التوصيل">
+<title>نظام توصيل إسلام بشندي</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="shortcut icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+:root{--blue:#0756c9;--blue2:#0b72ef;--dark:#082b61;--bg:#f4f7fb;--card:#fff;--text:#14213d;--muted:#718096;--green:#12a66a;--red:#e5484d;--orange:#f59e0b;--line:#e6ebf2;--shadow:0 10px 30px rgba(8,43,97,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:flex}
+.sidebar{width:260px;background:linear-gradient(180deg,#063f96,#062d6c);color:#fff;position:fixed;right:0;top:0;bottom:0;z-index:20;padding:20px 14px;overflow:auto}
+.logo{display:flex;align-items:center;gap:12px;padding:8px 10px 24px}.logo-icon{width:52px;height:52px;overflow:hidden;border-radius:14px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:22px}.logo h2{font-size:18px;margin:0}.logo small{opacity:.7}
+.nav button{width:100%;text-align:right;background:transparent;color:#dceaff;padding:13px 14px;border-radius:12px;margin:3px 0;font-weight:700}.nav button:hover,.nav button.active{background:rgba(255,255,255,.14);color:#fff}.nav i{display:inline-block;width:28px;font-style:normal}
+.sidebar-foot{margin-top:25px;padding:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#bcd2f4}
+.main{margin-right:260px;width:calc(100% - 260px);min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}.top-logo{width:40px;height:40px;border-radius:11px;object-fit:cover;display:block;box-shadow:0 2px 8px rgba(8,43,97,.18)}.top-title{font-size:20px;font-weight:900}.user-chip{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;border-radius:50%;background:#e7f0ff;color:var(--blue);display:grid;place-items:center;font-weight:900}
+.content{padding:24px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.stat{display:flex;justify-content:space-between;align-items:center}.stat .num{font-size:29px;font-weight:900;margin-top:7px}.stat-icon{width:52px;height:52px;border-radius:15px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-size:23px}.muted{color:var(--muted);font-size:13px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.section-head h2{font-size:19px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{padding:10px 15px;border-radius:11px;font-weight:800;background:#eef3f9;color:var(--text)}.btn.primary{background:var(--blue);color:#fff}.btn.success{background:#e7f8f1;color:#087b50}.btn.danger{background:#fff0f0;color:#c7353a}.btn.warning{background:#fff6df;color:#a26700}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px}.table{width:100%;border-collapse:collapse;min-width:850px}.table th,.table td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}.table th{background:#f7f9fc;color:#607089;font-size:12px}.table tr:last-child td{border-bottom:0}.badge{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}.badge.blue{background:#eaf2ff;color:#0756c9}.badge.green{background:#e6f8f0;color:#087b50}.badge.orange{background:#fff4d9;color:#9a6500}.badge.red{background:#ffe9e9;color:#b92f34}.badge.gray{background:#eef1f5;color:#637083}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ed;background:#fff;border-radius:10px;padding:11px 12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(7,86,201,.08)}.field textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}
+.item-row input{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:9px 10px;outline:none}
+.modal{position:fixed;inset:0;background:rgba(3,20,48,.55);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}.modal.show{display:flex}.modal-box{width:min(900px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{margin:0}.close{background:#eef2f7;border-radius:10px;width:38px;height:38px}
+.login{position:fixed;inset:0;background:linear-gradient(135deg,#04285e,#0b72ef);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}.login.hidden{display:none}.login-box{width:min(430px,100%);background:#fff;border-radius:25px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.2)}.login-logo img,.logo-icon img{width:100%;height:100%;object-fit:cover;display:block}.login-logo{width:90px;height:90px;overflow:hidden;background:var(--blue);color:#fff;border-radius:20px;display:grid;place-items:center;font-size:28px;font-weight:900;margin:0 auto 15px}.login h1{text-align:center;font-size:23px;margin:5px 0}.login p{text-align:center;color:var(--muted);font-size:13px}.login .field{margin-top:12px}.login .btn{width:100%;margin-top:14px}
+.order-box{border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px;background:#fff}.order-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.order-title{font-weight:900}.items{margin:12px 0;border-top:1px dashed #dfe5ee;border-bottom:1px dashed #dfe5ee;padding:8px 0}.item-row{display:grid;grid-template-columns:1fr 70px 100px 100px;gap:8px;padding:6px 0;font-size:13px;align-items:center}.order-info{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.info{background:#f7f9fc;border-radius:10px;padding:9px}.info b{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}.info span{font-size:13px;font-weight:800}.distribution-card{transition:.2s}.distribution-card:hover{transform:translateY(-2px)}.dist-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.empty{padding:35px;text-align:center;color:var(--muted)}.notice{padding:13px;border-radius:12px;background:#eef6ff;color:#1554a0;font-size:13px;margin-bottom:14px}.warning-box{background:#fff7df;color:#795500;padding:12px;border-radius:12px;font-size:12px}
+.mobile-menu{display:none}.mobile-bottom{display:none}
+@media(max-width:900px){.sidebar{transform:translateX(105%);transition:.25s;width:280px}.sidebar.open{transform:translateX(0)}.main{margin-right:0;width:100%}.mobile-menu{display:block;background:#eef3fa;width:42px;height:42px;border-radius:10px}.stats{grid-template-columns:repeat(2,1fr)}.form-grid,.form-grid.three{grid-template-columns:1fr}.content{padding:15px}.topbar{padding:0 15px}.dist-grid{grid-template-columns:1fr}.mobile-bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:15;padding:7px;justify-content:space-around}.mobile-bottom button{background:none;color:#607089;font-size:11px}.mobile-bottom button.active{color:var(--blue);font-weight:900}.mobile-bottom span{display:block;font-size:19px;margin-bottom:2px}.main{padding-bottom:65px}.order-info{grid-template-columns:1fr 1fr}.item-row{grid-template-columns:1fr 50px 80px 80px;font-size:12px}.table{min-width:700px}}
+@media(max-width:480px){.stats{gap:9px}.stat{padding:13px}.stat .num{font-size:22px}.stat-icon{width:42px;height:42px}.order-info{grid-template-columns:1fr}.top-title{font-size:16px}.user-chip .user-name{display:none}}
+</style>
+</head>
 <body>
-    <div class="headr">
-      <h1 class="header-brand">waymoure.</h1>
-      <ul class="header-list">
-            <li class="li1"><a href="">PRODUCTS</a></li>
-            <li class="li2"><a href="">TRAVEL</a></li>
-            <li class="li3"><a href="">HANDMADE</a></li>
-            <li class="li4"><a href="">ABOUT US</a>      <div class="section1-menu">
-            <h3 class="story">our story</h3>
-            <h3 class="team">our team</h3>
-            <h3 class="careers">careers</h3>
-            <div class="menu-line"></div>
-            <div class="menu-line2"></div>
-            <div class="menu-line3"></div>
-      </div><!--section1-menu--></li>
-            <li class="li5"><a href="">WARRANTY</a></li>
-            <li class="li6"><a href="">DELIVERY</a></li>
-            <li class="li7"><a href="">MORE</a></li>
-      </ul>
- <div class="contenar-search">
-      <input type="text" class="text-search">
-      <i class="fa-solid fa-magnifying-glass" id="ico-search"></i>
-</div><!--contenar-search-->
-            <i class="fa-solid fa-house" id="ico-home"></i> 
 
-      </div><!--</headr-->
+<div id="loginScreen" class="login">
+  <div class="login-box">
+    <div class="login-logo"><img src="logo.png" alt="سنتر إسلام بشندي" onerror="this.replaceWith('إ')"></div>
+    <h1>نظام توصيل إسلام بشندي</h1>
+    <p>إدارة التوزيعات ومتابعة مناديب التوصيل</p>
+    <div class="field"><label>اسم المستخدم</label><input id="loginUser"></div>
+    <div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" placeholder="••••••••"></div>
+    <button class="btn primary" onclick="login()">دخول للنظام</button>
+  </div>
+</div>
 
+<div class="app" id="app" style="display:none">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><div class="logo-icon"><img src="logo.png" alt="سنتر إسلام بشندي" onerror="this.replaceWith('إ')"></div><div><h2>إسلام بشندي</h2><small>نظام التوصيل</small></div></div>
+    <nav class="nav" id="navAdmin">
+      <button onclick="showPage('dashboard')" class="active"><i>⌂</i> الرئيسية</button>
+      <button onclick="showPage('distributions')"><i>▣</i> التوزيعات</button>
+      <button onclick="showPage('orders')"><i>▤</i> كل الأوردرات</button>
+      <button onclick="showPage('delivered')"><i>✓</i> تم التوصيل</button>
+      <button onclick="showPage('exported')"><i>⇧</i> تم التصدير</button>
+      <button onclick="showPage('users')"><i>♙</i> المستخدمين</button>
+      <button onclick="showPage('treasuries')"><i>▣</i> الخزائن</button>
+      <button onclick="showPage('backup')"><i>↥</i> النسخ الاحتياطي</button>
+    </nav>
+    <nav class="nav" id="navCourier" style="display:none">
+      <button onclick="showPage('courierHome')" class="active"><i>⌂</i> ما سيتم إنجازه اليوم</button>
+      <button onclick="showPage('courierDelivered')"><i>✓</i> تم التوصيل</button>
+    </nav>
+    <div class="sidebar-foot">نسخة محلية مؤقتة — البيانات محفوظة على هذا الجهاز حتى يتم ربط قاعدة البيانات.</div>
+  </aside>
 
-<div class="section1">
-      <img src="images/section1.jpeg" alt="">
-         <div class="section1-content">
-            <h1 class="section1-h1">YOUR JOURNEY STARTS HERE</h1>
-            <p class="section1-p1">Explore the world with confidence using our premium luggage collection.
-             Designed for durability, style, and the modern traveler who never settles
-              for less.</p>
-              <button class="learn-but1">Learn More!</button>
-              <button class="git-but2">Get Started</button>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu" onclick="toggleSidebar()">☰</button><img class="top-logo" src="logo.png" alt="" onerror="this.style.display='none'"><div class="top-title" id="pageTitle">لوحة التحكم</div></div>
+      <div class="user-chip"><div class="avatar" id="avatar">أ</div><div class="user-name" id="userName">المدير</div><button class="btn small danger" onclick="logout()">خروج</button></div>
+    </header>
 
-         </div><!--section1-content-->
-      </div><!--section1-->
- 
-      <!--انتهاء اليكشن الاول-->
- 
+    <div class="content">
+      <section id="dashboard" class="page active">
+        <div class="grid stats">
+          <div class="card stat"><div><div class="muted">توزيعات اليوم</div><div class="num" id="sDists">0</div></div><div class="stat-icon">▣</div></div>
+          <div class="card stat"><div><div class="muted">الأوردرات المفتوحة</div><div class="num" id="sOpen">0</div></div><div class="stat-icon">▤</div></div>
+          <div class="card stat"><div><div class="muted">تم التوصيل</div><div class="num" id="sDelivered">0</div></div><div class="stat-icon">✓</div></div>
+          <div class="card stat"><div><div class="muted">تم التصدير</div><div class="num" id="sExported">0</div></div><div class="stat-icon">⇧</div></div>
+        </div>
+        <div class="section-head"><h2>آخر التوزيعات</h2><button class="btn primary" onclick="openDistModal()">+ إضافة توزيعة</button></div>
+        <div id="dashDists"></div>
+      </section>
 
+      <section id="distributions" class="page">
+        <div class="section-head"><div><h2>التوزيعات</h2><div class="muted">كل توزيعة بتاريخها واسمها والمندوب وخط السير</div></div><button class="btn primary" onclick="openDistModal()">+ توزيعة جديدة</button></div>
+        <div id="distList" class="grid dist-grid"></div>
+      </section>
 
-<div class="section2">
-      <h1 class="welcome">Your Journey Starts Here</h1>
-      
-      <div class="section2-card1">
-            <i class="fa-solid fa-hammer" id="ico-hammer"></i>
-            <h1 class="h1-built">Built to Last</h1>
-            <p class="p-quality">Crafted from high-quality and impact-resistant materials to protect your travel belongings.</p>
-             <button class="card1-but">Read More</button>
-      </div><!--section2-card1-->
-      
-      <div class="section2-card2">
-            <i class="fa-brands fa-usb" id="ico-usb"></i>
-            <h1 class="h1-smart">Smart Organization</h1>
-              <p class="p-usb">Featuring TSA locks and built-in ports for a seamless and secure travel experience.</p>
-             <button class="card2-but">Read More</button>
-      </div><!--section2-card2-->
-      
-      <div class="section2-card3">
-            <i class="fa-solid fa-award" id="ico-award"></i>
-            <h1 class="h1-global">Global Warranty</h1>
-            <p class="p-warranty"> We provide a comprehensive global warranty that covers every single journey you take.</p>
-            <button class="card3-but">Read More</button>
-      </div><!--section2-card3-->
- 
-</div><!--section2-->
-<!--انتهاء السيكشن الثاني كامل-->
-<div class="section3">
-      <h1 class="section3-welcome">Our Signature Collection</h1>
-      <div class="section3-contenar1">
-      <div class="section3-card1">
-            <img src="images/img4.jpeg" alt="" class="img-card1">
-            <div class="contenar-content1">
-            <h1 class="card1-TRAVEL">TRAVEL</h1>
-            <P class="card1-Titan">Titan Explorer</P>
-            <i class="fa-solid fa-thumbs-up" id="like-ico"></i>
-            <i class="fa-solid fa-eye" id="thumbs-ico"></i>
-            </div><!--"contenar-content-->
-      </div><!--section3-card1-->
-      
-      <div class="section3-card2">
-            <img src="images/img5.jpeg" alt="" class="img-card2">
-            <div class="contenar-content2">
-            <h1 class="card1-BUSINESS">BUSINESS</h1>
-            <P class="card1-Executive">Executive Pro</P>
-            <i class="fa-solid fa-thumbs-up" id="like-ico"></i>
-            <i class="fa-solid fa-eye" id="thumbs-ico"></i>
-            </div><!--contenar-content-->
-      </div><!--section3-card2-->
-      
-      <div class="section3-card3">
-            <img src="images/img6.jpeg" alt="" class="img-card3">
-            <div class="contenar-content3">
-            <h1 class="card1-BACKPACK">BACKPACK</h1>
-            <P class="card1-Urban">Urban Shield</P>
-            <i class="fa-solid fa-thumbs-up" id="like-ico"></i>
-            <i class="fa-solid fa-eye" id="thumbs-ico"></i>
-            </div><!--contenar-content-->
-      </div><!--section3-card3-->
-      </div><!--contenar1-->
-      
+      <section id="orders" class="page">
+        <div class="section-head"><div><h2>كل الأوردرات</h2><div class="muted">إدارة ومراجعة جميع الطلبات</div></div><button class="btn primary" onclick="openOrderModal()">+ إضافة أوردر</button></div>
+        <div class="card" style="margin-bottom:14px"><div class="form-grid three"><div class="field"><label>بحث</label><input id="orderSearch" oninput="renderOrders()" placeholder="اسم العميل أو الهاتف"></div><div class="field"><label>الحالة</label><select id="orderFilter" onchange="renderOrders()"><option value="all">الكل</option><option value="open">قيد التوصيل</option><option value="delivered">تم التوصيل</option><option value="exported">تم التصدير</option></select></div><div class="field"><label>التوزيعة</label><select id="distFilter" onchange="renderOrders()"><option value="all">كل التوزيعات</option></select></div></div></div>
+        <div id="ordersList"></div>
+      </section>
 
-      <div class="section3-contenar2">
-      <div class="section3-card4">
-            <img src="images/img7.jpeg" alt="" class="img-card4">
-            <div class="contenar-content4">
-            <h1 class="card1-CARRY">CARRY-ON</h1>
-            <P class="card1-Nomad">Nomad Series</P>
-            <i class="fa-solid fa-thumbs-up" id="like-ico"></i>
-            <i class="fa-solid fa-eye" id="thumbs-ico"></i>
-            </div><!--contenar-content-->
-      </div><!--section3-card4-->
+      <section id="delivered" class="page">
+        <div class="section-head"><div><h2>تم التوصيل</h2><div class="muted">الأوردرات التي أنهى المندوب توصيلها ولم يتم تصديرها بعد</div></div></div>
+        <div id="deliveredList"></div>
+      </section>
 
-      <div class="section3-card5">
-            <img src="images/img8.jpeg" alt="" class="img-card5">
-            <div class="contenar-content5">
-            <h1 class="card1-ADVENTURE">ADVENTURE</h1>
-            <P class="card1-sky">sky lite</P>
-            <i class="fa-solid fa-thumbs-up" id="like-ico"></i>
-            <i class="fa-solid fa-eye" id="thumbs-ico"></i>
-            </div><!--contenar-content-->
-      </div><!--section3-card5-->
-      
-      <div class="section3-card6">
-            <img src="images/img3.jpeg" alt="" class="img-card6">
-            <div class="contenar-content6">
-            <h1 class="card1-ADVENTURE">PREMIUM</h1>
-            <P class="card1-sky">Royal Trunk</P>
-            <i class="fa-solid fa-thumbs-up" id="like-ico"></i>
-            <i class="fa-solid fa-eye" id="thumbs-ico"></i>
-            </div><!--contenar-content-->
-      </div><!--section3-card6-->
-      </div><!--section3-contenar2-->
+      <section id="exported" class="page">
+        <div class="section-head"><div><h2>تم التصدير للسيستم الرئيسي</h2><div class="muted">الأوردرات التي تمت مراجعتها وتصديرها (تم خصم تحصيلها من الخزينة)</div></div></div>
+        <div id="exportedList"></div>
+      </section>
 
+      <section id="users" class="page">
+        <div class="section-head"><div><h2>المستخدمين</h2><div class="muted">إضافة الأدمن والمناديب وإدارة صلاحياتهم</div></div><button class="btn primary" onclick="openUserModal()">+ مستخدم جديد</button></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>الاسم</th><th>الهاتف</th><th>اسم الدخول</th><th>النوع</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+      </section>
 
-</div><!--section3-->
+      <section id="treasuries" class="page">
+        <div class="section-head"><div><h2>الخزائن</h2><div class="muted">رصيد الخزينة = تحصيلات الأوردرات التي تم توصيلها ولم يتم تصديرها. عند التصدير يتم خصمها من الخزينة.</div></div><button class="btn primary" onclick="openTreasuryModal()">+ إضافة خزينة</button></div>
+        <div id="treasuryList" class="grid dist-grid"></div>
+      </section>
 
-<!--انتهاء السيكشن الثالث كامل-->
+      <section id="backup" class="page">
+        <div class="section-head"><div><h2>النسخ الاحتياطي</h2><div class="muted">احفظ نسخة من بيانات النظام واسترجعها على نفس النسخة</div></div></div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+          <div class="card"><h3>تصدير نسخة</h3><p class="muted">ينزل ملف JSON يحتوي على المستخدمين والتوزيعات والأوردرات والخزائن.</p><button class="btn primary" onclick="backupExport()">تحميل النسخة الاحتياطية</button></div>
+          <div class="card"><h3>استرجاع نسخة</h3><p class="muted">اختر ملف النسخة الاحتياطية لإرجاع البيانات.</p><input id="restoreFile" type="file" accept=".json" onchange="restoreBackup(event)"></div>
+          <div class="card"><h3>نسخة تلقائية</h3><p class="muted">النظام يحفظ آخر حالة تلقائيًا في تخزين المتصفح بعد كل تعديل.</p><span class="badge green">الحفظ التلقائي مفعل</span></div>
+        </div>
+        <div class="warning-box" style="margin-top:15px">مهم: هذه النسخة الأولى تعتمد على تخزين المتصفح (localStorage). لا تحذف بيانات المتصفح ولا تستخدم وضع التصفح الخفي قبل ربط قاعدة البيانات. استخدم زر النسخ الاحتياطي بشكل دوري.</div>
+      </section>
 
-<div class="section4">
-      <h1 class="section4-welcome">What We offer</h1>
-      <div class="section4-contenar1">
-            
-            <div class="section4-card1">
-            <div class="section4-card1-content">
-                  <i class="fa-solid fa-suitcase-rolling" id="section4-ico"></i>
-                  <h1 class="wide">Wide Range</h1>
-                  <p class="Explore"> Explore a diverse selection of high-quality luggage designed for every trip.</p>
-            </div><!--section4-card1-content-->
-            </div><!--section4-card1-->
-            
-            <div class="section4-card2">
-            <div class="section4-card2-content">
-                   <i class="fa-solid fa-gem" id="section4-ico"></i>
-                  <h1 class="designs">Exclusive Designs</h1>
-                  <p class="Unique">Unique styles and elegant colors that reflect your personality while traveling.</p>
-            </div><!--section4-card2-content-->
-            </div><!--section4-card2-->
+      <section id="courierHome" class="page">
+        <div class="section-head"><div><h2>ما سيتم إنجازه اليوم</h2><div class="muted" id="courierGreeting"></div></div></div>
+        <div id="courierDists"></div>
+      </section>
 
-            
-            
-            <div class="section4-card3">
-            <div class="section4-card3-content">      
-                  <i class="fa-solid fa-truck-fast" id="section4-ico"></i>
-                   <h1 class="fast">Fast & Secure Delivery</h1>
-                   <p class="get">Get your favorite bags delivered to your doorstep quickly and safely.</p>
-            </div><!--section4-card3-content-->
-            </div><!--section4-card3-->
-      
-      </div><!--section4-contenar1-->
-     
-     
-      <div class="section4-contenar2">
-           
-            <div class="section4-card4">
-            <div class="section4-card4-content">       
-                     <i class="fa-solid fa-user-shield" id="section4-ico"></i>
-                     <h1 class="Anti">Anti-Theft Security</h1>
-                     <p class="Advanced">Advanced TSA-approved locks to keep your belongings safe and secure.</p>
-            </div><!--section4-card4-content-->
-            </div><!--section4-card4-->
-            
-      
-<div class="section4-card5">
-      <div class="section4-card5-content">          
-            <i class="fa-solid fa-feather" id="section4-ico"></i>
-            <h1 class="Ultra">Ultra Lightweight</h1>
-            <p class="Engineered">Engineered with smart materials to maximize your luggage capacity.</p>
-      </div><!--section5-card4-->
-</div><!--section5-card4-->
-           
-           
-<div class="section4-card6">
-      <div class="section4-card6-content">    
-            <i class="fa-solid fa-medal" id="section4-ico"></i>
-            <h1 class="Long">Long-term Warranty</h1>
-            <p>We More provides a global warranty for peace of mind on every journey.</p> 
-      </div><!--section6-card4-->
-</div><!--section4-contenar2-->
+      <section id="courierDelivered" class="page">
+        <div class="section-head"><div><h2>تم التوصيل</h2><div class="muted">أوردراتك التي تم إنهاؤها</div></div></div>
+        <div id="courierDeliveredList"></div>
+      </section>
+    </div>
+  </main>
+</div>
 
+<div class="mobile-bottom" id="mobileBottom">
+  <button onclick="showPage(currentRole==='admin'?'dashboard':'courierHome')"><span>⌂</span>الرئيسية</button>
+  <button onclick="showPage(currentRole==='admin'?'distributions':'courierHome')"><span>▣</span>التوزيعات</button>
+  <button onclick="showPage(currentRole==='admin'?'orders':'courierDelivered')"><span>▤</span>الأوردرات</button>
+  <button onclick="toggleSidebar()"><span>☰</span>القائمة</button>
+</div>
 
+<!-- Distribution Modal -->
+<div class="modal" id="distModal"><div class="modal-box"><div class="modal-head"><h3>إضافة توزيعة</h3><button class="close" onclick="closeModal('distModal')">×</button></div>
+<div class="form-grid">
+<div class="field"><label>اسم التوزيعة</label><input id="distName" placeholder="مثال: توزيعة موط - 3 أكتوبر"></div>
+<div class="field"><label>التاريخ</label><input id="distDate" type="date"></div>
+<div class="field"><label>خط السير</label><input id="distRoute" placeholder="مثال: موط → القصر → الداخلة"></div>
+<div class="field"><label>المندوب</label><select id="distCourier"></select></div>
+<div class="field full"><label>ملاحظات</label><textarea id="distNotes" placeholder="أي تفاصيل خاصة بالتوزيعة"></textarea></div>
+</div><div class="actions" style="margin-top:16px"><button class="btn primary" onclick="saveDistribution()">حفظ التوزيعة</button><button class="btn" onclick="closeModal('distModal')">إلغاء</button></div></div></div>
 
-</div><!--section4-->
+<!-- Order Modal -->
+<div class="modal" id="orderModal"><div class="modal-box"><div class="modal-head"><h3 id="orderModalTitle">إضافة أوردر</h3><button class="close" onclick="closeModal('orderModal')">×</button></div>
+<div class="form-grid three">
+<div class="field"><label>التوزيعة</label><select id="orderDist"></select></div>
+<div class="field"><label>اسم العميل</label><input id="customerName"></div>
+<div class="field"><label>رقم الهاتف</label><input id="customerPhone" inputmode="tel"></div>
+<div class="field"><label>النوع</label><select id="customerGender"><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option></select></div>
+<div class="field"><label>ترتيب الأوردر</label><input id="orderSort" class="num" type="text" inputmode="numeric" autocomplete="off" placeholder="1"></div>
+<div class="field"><label>الوصول خلال</label><input id="deliveryWindow" placeholder="مثال: ساعة ونصف"></div>
+<div class="field full"><label>العنوان بالتفصيل</label><textarea id="customerAddress"></textarea></div>
+<div class="field full"><label>ملاحظة العميل</label><textarea id="customerNote"></textarea></div>
+</div>
+<div class="section-head"><h2>الأصناف</h2><button class="btn small" onclick="addItemRow()">+ صنف</button></div>
+<div id="itemRows"></div>
+<div class="card" style="background:#f7f9fc;margin-top:12px"><b>إجمالي الأوردر: <span id="orderTotal">0</span></b></div>
+<div class="actions" style="margin-top:16px"><button class="btn primary" onclick="saveOrder()">حفظ الأوردر</button><button class="btn" onclick="closeModal('orderModal')">إلغاء</button></div>
+</div></div>
 
+<!-- User Modal -->
+<div class="modal" id="userModal"><div class="modal-box"><div class="modal-head"><h3 id="uModalTitle">إضافة مستخدم</h3><button class="close" onclick="closeModal('userModal')">×</button></div>
+<div class="form-grid">
+<div class="field"><label>الاسم</label><input id="uName"></div><div class="field"><label>رقم الهاتف</label><input id="uPhone"></div>
+<div class="field"><label>اسم الدخول</label><input id="uUsername"></div><div class="field"><label>كلمة المرور</label><input id="uPassword" type="password"></div>
+<div class="field"><label>نوع المستخدم</label><select id="uRole"><option value="courier">مندوب توصيل</option><option value="admin">أدمن</option></select></div>
+<div class="field"><label>الحالة</label><select id="uActive"><option value="true">نشط</option><option value="false">متوقف</option></select></div>
+</div><div class="actions" style="margin-top:16px"><button class="btn primary" onclick="saveUser()">حفظ المستخدم</button><button class="btn" onclick="closeModal('userModal')">إلغاء</button></div></div></div>
 
+<!-- Treasury Modal -->
+<div class="modal" id="treasuryModal"><div class="modal-box"><div class="modal-head"><h3 id="tModalTitle">إضافة خزينة</h3><button class="close" onclick="closeModal('treasuryModal')">×</button></div>
+<div class="form-grid"><div class="field"><label>اسم الخزينة</label><input id="tName" placeholder="مثال: خزينة الفرع"></div><div class="field"><label>الوصف</label><input id="tDesc"></div></div>
+<div class="actions" style="margin-top:16px"><button class="btn primary" onclick="saveTreasury()">حفظ</button><button class="btn" onclick="closeModal('treasuryModal')">إلغاء</button></div></div></div>
 
+<!-- Order Details -->
+<div class="modal" id="detailsModal"><div class="modal-box"><div class="modal-head"><h3>تفاصيل الأوردر</h3><button class="close" onclick="closeModal('detailsModal')">×</button></div><div id="detailsContent"></div></div></div>
 
+<script>
+const KEY='islam_bashandy_delivery_v1';
+let db=loadDB();
+let currentUser=null,currentRole='admin',editingOrderId=null,editingDistId=null,editingUserId=null,editingTreasuryId=null;
 
+function seedDB(){
+ return {
+  users:[
+   {id:'u1',name:'مدير النظام',phone:'01000000000',username:'admin',password:'1234',role:'admin',active:true},
+   {id:'u2',name:'محمد المندوب',phone:'01011111111',username:'mohamed',password:'1234',role:'courier',active:true},
+   {id:'u3',name:'أحمد المندوب',phone:'01022222222',username:'ahmed',password:'1234',role:'courier',active:true}
+  ],
+  treasuries:[{id:'t1',name:'خزينة الفرع',desc:'الخزينة الرئيسية'}],
+  distributions:[],
+  orders:[]
+ };
+}
+function loadDB(){
+ try{
+  const x=JSON.parse(localStorage.getItem(KEY));
+  if(x&&x.users){
+   if(Array.isArray(x.distributions)){
+    x.distributions=x.distributions.filter(d=>!(d.id==='d1'&&d.name==='توزيعة اليوم التجريبية'));
+   }
+   if(Array.isArray(x.orders)){
+    x.orders=x.orders.filter(o=>o.id!=='o1'&&o.distId!=='d1');
+   }
+   localStorage.setItem(KEY,JSON.stringify(x));
+   return x;
+  }
+  return seedDB();
+ }catch(e){return seedDB()}
+}
+function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));refreshAll()}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function money(n){return Number(n||0).toLocaleString('ar-EG')+' جنيه'}
+function userById(id){return db.users.find(x=>x.id===id)}
+function distById(id){return db.distributions.find(x=>x.id===id)}
+function roleText(r){return r==='admin'?'أدمن':'مندوب توصيل'}
+function statusBadge(s){return s==='open'?'<span class="badge blue">قيد التوصيل</span>':s==='delivered'?'<span class="badge green">تم التوصيل</span>':'<span class="badge orange">تم التصدير</span>'}
 
-<!--انتهاء السيكشن الرابع كامل-->
-<!--بداية السيكشن الخامس-->
-<div class="section5">
-      <div class="section5-content">
-      <h1 class="section5-welcom">Why Choose Waymoure?</h1>
-      <div class="section5-loin"></div><!--section5-loin-->
-      <br>
-      <br>
-      <p class="believe">At We More, we believe a bag is more than just an accessory; it’s a statement of style and a companion for your daily journey. We combine modern trends with practical designs to give you the perfect blend of elegance and utility.</p>
-      <br>
-      <br>
-      <div class="section5-content2">
-      <i class="fa-solid fa-circle-check" id="section5-ico1"></i>
-      <p>High-quality leathers and fabrics designed to withstand daily use while maintaining their shape.</p>
-      <br>
-      <i class="fa-solid fa-circle-check" id="section5-ico2"></i>
-      <p>A curated collection that keeps you ahead of the fashion curve with unique styles for every occasion</p>
-      <br>
-      <i class="fa-solid fa-circle-check" id="section5-ico3"></i>
-      <p>Smart compartments and ergonomic designs that offer maximum storage without compromising on look</p>
-      <br>
-      <i class="fa-solid fa-circle-check" id="section5-ico4"></i>
-      <p>Luxury aesthetics and professional craftsmanship at prices that make style accessible to everyone</p>
-      </div><!--section5-content2-->
-      </div><!--section5-content-->
-<div class="section5-radio" >
-      <div class="section5-radio1"></div>
-      <div class="section5-radio2"></div>
-      <div class="section5-radio3"></div>
-</div><!--section5-radio-->
-<div class="section5-product"></div><!--section5-product-->
-</div><!--section5-->
+/* ===== إدخال الأرقام يدويًا (بدون أسهم/سكرول) ===== */
+function toLatin(s){return String(s??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫،,]/g,'.')}
+function cleanNumStr(s){let v=toLatin(s).replace(/[^0-9.]/g,'');const i=v.indexOf('.');if(i!==-1)v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'');return v}
+function num(s){return parseFloat(cleanNumStr(s))||0}
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('num')){const c=cleanNumStr(t.value);if(c!==t.value)t.value=c}});
 
-<!--------------------------------انتهاء السيكشن الخامس  كامل-------------------------------------->
-<!---------------------------------بداية السيكشن السادس كامل--------------------------------------->
-<div class="section6">
-      <div class="section6-img">
-            <div class="section6-overlay">
-                  <div class="section6-ico">
-                        <i class="fas fa-gem" id="section6-ico1"></i>
-                        <div class="section6-text1">
-                              <h1>100%</h1>
-                              <h1>Original Quality</h1>
-                        </div><!--section6-text1-->
-                        <i class="fas fa-box-open" id="section6-ico2"></i>
-                        <div class="section6-text2">
-                              <h1>250+</h1>
-                              <h1>Modern Models</h1>
-                        </div><!--section6-text2-->
-                        <i class="fas fa-shield-halved" id="section6-ico3"></i>
-                        <div class="section6-text3">
-                              <h1>24 Months</h1>
-                              <h1>Warranty Period</h1>
-                        </div><!--section6-text3-->
-                        <i class="fas fa-star" id="section6-ico4"></i>
-                        <div class="section6-text4">
-                              <h1>4.9/5</h1>
-                              <h1>Customer Rating</h1>
-                        </div><!--section6-text4-->
-                  </div><!--section6-ico-->
-            </div><!--section6-overlay-->
-      </div><!--section6-img-->
-</div><!--section6-->
-<!--------------------------------انتهاء السيكشن السادس  كامل-------------------------------------->
-<!---------------------------------بداية السيكشن السابع كامل--------------------------------------->
+/* ===== تحذيرات ===== */
+function warnEdit(what){return confirm('⚠️ تحذير: أنت على وشك تعديل '+what+'.\nالتعديل هيأثر على البيانات المسجلة والحسابات.\n\nهل تريد المتابعة؟')}
+function warnDelete(what,extra=''){return confirm('⚠️ تحذير: أنت على وشك حذف '+what+'.'+(extra?'\n'+extra:'')+'\n\nالحذف نهائي ولا يمكن التراجع عنه.\n\nهل أنت متأكد؟')}
 
+function login(){
+ const un=document.getElementById('loginUser').value.trim(),pw=document.getElementById('loginPass').value;
+ const u=db.users.find(x=>x.username===un&&x.password===pw&&x.active);
+ if(!u){alert('بيانات الدخول غير صحيحة أو المستخدم متوقف');return}
+ currentUser=u;currentRole=u.role;
+ document.getElementById('loginScreen').classList.add('hidden');document.getElementById('app').style.display='flex';
+ document.getElementById('userName').textContent=u.name;document.getElementById('avatar').textContent=u.name.charAt(0);
+ document.getElementById('navAdmin').style.display=currentRole==='admin'?'block':'none';
+ document.getElementById('navCourier').style.display=currentRole==='courier'?'block':'none';
+ if(currentRole==='courier') showPage('courierHome'); else showPage('dashboard');
+ refreshAll();
+}
+function logout(){currentUser=null;document.getElementById('app').style.display='none';document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('loginPass').value=''}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+const titles={dashboard:'لوحة التحكم',distributions:'التوزيعات',orders:'كل الأوردرات',delivered:'تم التوصيل',exported:'تم التصدير',users:'المستخدمين',treasuries:'الخزائن',backup:'النسخ الاحتياطي',courierHome:'ما سيتم إنجازه اليوم',courierDelivered:'تم التوصيل'};
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');
+ document.getElementById('pageTitle').textContent=titles[id]||'النظام';
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(currentRole==='admin'){const b=[...document.querySelectorAll('#navAdmin button')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));if(b)b.classList.add('active')}
+ if(currentRole==='courier'){const b=[...document.querySelectorAll('#navCourier button')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));if(b)b.classList.add('active')}
+ document.getElementById('sidebar').classList.remove('open');
+ refreshAll();
+}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){
+ document.getElementById(id).classList.remove('show');
+ if(id==='distModal')editingDistId=null;
+ if(id==='orderModal')editingOrderId=null;
+ if(id==='userModal')editingUserId=null;
+ if(id==='treasuryModal')editingTreasuryId=null;
+}
 
-<div class="section7">
+/* ===== التوزيعات ===== */
+function openDistModal(){
+ editingDistId=null;
+ document.querySelector('#distModal .modal-head h3').textContent='إضافة توزيعة';
+ document.getElementById('distName').value='';
+ document.getElementById('distDate').value=new Date().toISOString().slice(0,10);
+ document.getElementById('distRoute').value='';
+ document.getElementById('distNotes').value='';
+ fillCourierSelect();
+ openModal('distModal');
+}
+function fillCourierSelect(){
+ const s=document.getElementById('distCourier');
+ const couriers=db.users.filter(u=>u.role==='courier'&&u.active);
+ s.innerHTML=couriers.length
+  ? couriers.map(u=>`<option value="${u.id}">${esc(u.name)} - ${esc(u.phone||'بدون هاتف')}</option>`).join('')
+  : '<option value="">لا يوجد مناديب نشطون</option>';
+}
+function saveDistribution(){
+ const name=val('distName'),date=val('distDate'),route=val('distRoute'),courierId=val('distCourier'),notes=val('distNotes');
+ if(!name||!date||!courierId){
+  alert(courierId?'اكتب اسم التوزيعة والتاريخ والمندوب':'أضف مندوبًا نشطًا أولاً ثم احفظ التوزيعة');
+  return;
+ }
+ if(!userById(courierId)){alert('المندوب المختار غير موجود، اختر مندوبًا آخر');return}
+ if(editingDistId){
+  const d=distById(editingDistId);
+  if(!d){alert('التوزيعة المطلوبة غير موجودة');return}
+  Object.assign(d,{name,date,route,courierId,notes});
+ }else{
+  db.distributions.unshift({id:uid('d'),name,date,route,courierId,notes});
+ }
+ saveDB();
+ closeModal('distModal');
+}
+function editDist(id){
+ const d=distById(id);
+ if(!d)return;
+ if(!warnEdit('التوزيعة "'+d.name+'"'))return;
+ editingDistId=id;
+ document.querySelector('#distModal .modal-head h3').textContent='تعديل التوزيعة';
+ document.getElementById('distName').value=d.name||'';
+ document.getElementById('distDate').value=d.date||new Date().toISOString().slice(0,10);
+ document.getElementById('distRoute').value=d.route||'';
+ document.getElementById('distNotes').value=d.notes||'';
+ fillCourierSelect();
+ document.getElementById('distCourier').value=d.courierId||'';
+ openModal('distModal');
+}
+function deleteDist(id){
+ const d=distById(id);if(!d)return;
+ const os=db.orders.filter(o=>o.distId===id);
+ const extra=os.length?'⚠️ هذه التوزيعة بها '+os.length+' أوردر وسيتم حذفهم معها (وتحصيلاتهم من الخزائن).':'';
+ if(!warnDelete('التوزيعة "'+d.name+'"',extra))return;
+ db.orders=db.orders.filter(o=>o.distId!==id);
+ db.distributions=db.distributions.filter(x=>x.id!==id);
+ saveDB();
+}
+function exportDist(id){
+ const d=distById(id);if(!d)return;
+ const os=db.orders.filter(o=>o.distId===id&&o.status==='delivered');
+ if(!os.length){alert('لا توجد أوردرات "تم التوصيل" في هذه التوزيعة لتصديرها.');return}
+ const total=os.reduce((a,o)=>a+(o.cashReceived||0),0);
+ const noTre=os.filter(o=>(o.cashReceived||0)>0&&!o.treasuryId).length;
+ let msg='تصدير التوزيعة "'+d.name+'" للسيستم الرئيسي:\n• عدد الأوردرات: '+os.length+'\n• إجمالي المبلغ الذي سيُخصم من الخزائن: '+money(total);
+ if(noTre)msg+='\n\n⚠️ يوجد '+noTre+' أوردر لم تُحدد له خزينة، ولن يُخصم مبلغه من أي خزينة.';
+ if(!confirm(msg+'\n\nهل تريد المتابعة؟'))return;
+ const now=new Date().toISOString();
+ os.forEach(o=>{o.status='exported';o.exportedAt=now});
+ saveDB();
+}
+function distCard(d){
+ const c=userById(d.courierId),os=db.orders.filter(o=>o.distId===d.id),open=os.filter(o=>o.status==='open').length,del=os.filter(o=>o.status==='delivered').length;
+ return `<div class="card distribution-card"><div class="section-head" style="margin:0 0 12px"><div><h3 style="margin:0 0 5px">${esc(d.name)}</h3><div class="muted">${esc(d.date)} · ${esc(d.route||'بدون خط سير')}</div></div><span class="badge ${open?'blue':'green'}">${open} مفتوح</span></div>
+ <div class="info"><b>المندوب</b><span>${esc(c?.name||'غير محدد')}</span></div>
+ <div class="actions" style="margin-top:12px"><button class="btn small primary" onclick="openDistOrders('${d.id}')">الأوردرات (${os.length})</button>${currentRole==='admin'?`<button class="btn small warning" onclick="exportDist('${d.id}')">تصدير التوزيعة (${del})</button><button class="btn small" onclick="editDist('${d.id}')">تعديل</button><button class="btn small danger" onclick="deleteDist('${d.id}')">حذف</button>`:''}</div></div>`;
+}
+function renderDists(){
+ const arr=[...db.distributions].sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('distList').innerHTML=arr.length?arr.map(distCard).join(''):'<div class="card empty">لا توجد توزيعات.</div>';
+ document.getElementById('dashDists').innerHTML=arr.slice(0,6).map(distCard).join('')||'<div class="card empty">لا توجد توزيعات.</div>';
+}
+function openDistOrders(id){document.getElementById('distFilter').value=id;showPage('orders')}
+function fillDistSelects(){
+ const keep=document.getElementById('distFilter').value;
+ const opts=db.distributions.map(d=>`<option value="${d.id}">${esc(d.name)} - ${esc(d.date)}</option>`).join('');
+ const cur=document.getElementById('orderDist').value;
+ document.getElementById('orderDist').innerHTML=opts||'<option value="">لا توجد توزيعات</option>';
+ if(cur&&distById(cur))document.getElementById('orderDist').value=cur;
+ document.getElementById('distFilter').innerHTML='<option value="all">كل التوزيعات</option>'+opts;
+ if(keep&&(keep==='all'||distById(keep)))document.getElementById('distFilter').value=keep;
+}
 
-<!------------------------------------------------------------------------------------------------->      
-      <h1 class="section7-welcom1">Choose Your Waymoure</h1>
-<!------------------------------------------------------------------------------------------------->
-      <div class="section7-line"></div>
-<!------------------------------------------------------------------------------------------------->
-      <div class="section7-contenar-card">
-<!------------------------------------------------------------------------------------------------->           
-            <div class="section7-card1">
-                  <h1 class="section7-LITE">WAYMOURE LITE</h1>        <!--section7-LITE-->
-                  <div class="section7-radio1">                       <!--section7-radio1-->
-                        <h1 class="section7-price1">65$</h1>          <!--section7-price1-->
-                        <h1 class="section7-UNIT1">/UNIT</h1>         <!--section7-UNIT1-->
-                  </div>                                              <!--section7-radio1-->
-                  <h1 class="section7-Ultra">Ultra-Lightweight</h1>   <!--section7-Ultra-->
-                  <h1 class="section7-Carry">Carry-on Approved</h1>   <!--section7-Carry-->
-                  <h1 class="section7-Spinner">Spinner Wheels ْ360</h1><!--section7-Spinner-->
-                  <button class="section7-but1">Shop Now</button>     <!--section7-but1-->
-            </div>                                                    <!--section7-card1-->
-<!------------------------------------------------------------------------------------------------->
-            <div class="section7-card2">                              <!--section7-card2-->
-                  <h1 class="section7-PRO">WAYMOURE PRO</h1>          <!--section7-PRO-->
-                  <div class="section7-radio2">                       <!--section7-radio2-->
-                        <h1 class="section7-price2">95$</h1>          <!--section7-price2-->
-                        <h1 class="section7-UNIT2">/UNIT</h1>         <!--section7-UNIT2-->
-                  </div>                                              <!--section7-radio2-->
-                  <h1 class="section7-Herd">Herd-Shell Protection</h1><!--section7-Herd-->
-                  <h1 class="section7-Built">Built-in USB Port</h1>   <!--section7-Built-->
-                  <h1 class="section7-TAS">TAS Approved Lock</h1>     <!--section7-TAS-->
-                  <button class="section7-but2">Shop Now</button>     <!--section7-but1-->
-            </div>                                                    <!--section7-card2-->
-<!------------------------------------------------------------------------------------------------->                                                               
-            <div class="section7-card3">                                 <!--section7-card3-->
-                  <h1 class="section7-ELITE">WAYMOURE ELITE</h1>         <!--section7-ELITE-->
-                  <div class="section7-radio3">                          <!--section7-radio3-->
-                        <h1 class="section7-price3">120$</h1>          <!--section7-price3-->
-                        <h1 class="section7-UNIT3">/UNIT</h1>         <!--section7-UNIT3-->
-                  </div>                                                 <!--section7-radio3-->
-                  <h1 class="section7-Premium">Premium Polycarbonate</h1><!--section7-Premium-->
-                  <h1 class="section7-Storage">Expandable Storage</h1>   <!--section7-Storage-->
-                  <h1 class="section7-Global">Year Global Warranty-5</h1>   <!--section7-Global-->
-                  <button class="section7-but3">Shop Now</button>        <!--section7-but3-->
-            </div>                                                       <!--section7-card3-->    
-<!------------------------------------------------------------------------------------------------->
-     </div><!--section7-contenar-card-->
-<!------------------------------------------------------------------------------------------------->
-</div><!--section7-->
+/* ===== الأوردرات ===== */
+function openOrderModal(id=null){
+ if(id){
+  const o0=db.orders.find(x=>x.id===id);if(!o0)return;
+  if(!warnEdit('أوردر العميل "'+o0.customerName+'"'+(o0.status!=='open'?' (حالته: '+(o0.status==='delivered'?'تم التوصيل':'تم التصدير')+')':'')))return;
+ }
+ editingOrderId=id;
+ fillDistSelects();
+ document.getElementById('itemRows').innerHTML='';
+ if(!id&&!db.distributions.length){
+  alert('أضف توزيعة أولاً قبل إضافة أوردر.');
+  return;
+ }
+ if(id){
+  const o=db.orders.find(x=>x.id===id);
+  document.getElementById('orderModalTitle').textContent='تعديل الأوردر';
+  const map={orderDist:'distId',customerName:'customerName',customerPhone:'customerPhone',customerGender:'customerGender',orderSort:'sort',deliveryWindow:'deliveryWindow',customerAddress:'address',customerNote:'note'};
+  Object.keys(map).forEach(k=>{document.getElementById(k).value=o[map[k]]??''});
+  o.items.forEach(i=>addItemRow(i));
+ }else{
+  document.getElementById('orderModalTitle').textContent='إضافة أوردر';
+  ['customerName','customerPhone','deliveryWindow','customerAddress','customerNote'].forEach(k=>document.getElementById(k).value='');
+  document.getElementById('customerGender').value='ذكر';document.getElementById('orderSort').value=(db.orders.length+1);
+  if(db.distributions[0])document.getElementById('orderDist').value=db.distributions[0].id;
+  addItemRow();
+ }
+ calcTotal();openModal('orderModal');
+}
+function addItemRow(item={name:'',qty:1,price:''}){
+ const row=document.createElement('div');row.className='item-row';
+ row.innerHTML=`<input class="item-name" placeholder="اسم الصنف" value="${escAttr(item.name)}"><input class="item-qty num" type="text" inputmode="numeric" autocomplete="off" placeholder="الكمية" value="${escAttr(item.qty||1)}" oninput="calcTotal()"><input class="item-price num" type="text" inputmode="decimal" autocomplete="off" placeholder="السعر" value="${item.price?escAttr(item.price):''}" oninput="calcTotal()"><button class="btn small danger" onclick="this.parentElement.remove();calcTotal()">حذف</button>`;
+ document.getElementById('itemRows').appendChild(row);
+}
+function calcTotal(){
+ let total=0;document.querySelectorAll('#itemRows .item-row').forEach(r=>{total+=num(r.querySelector('.item-qty').value)*num(r.querySelector('.item-price').value)});document.getElementById('orderTotal').textContent=money(total);
+}
+function saveOrder(){
+ const distId=val('orderDist'),customerName=val('customerName'),customerPhone=val('customerPhone');
+ const rows=[...document.querySelectorAll('#itemRows .item-row')].map(r=>({name:r.querySelector('.item-name').value.trim(),qty:num(r.querySelector('.item-qty').value)||1,price:num(r.querySelector('.item-price').value)})).filter(i=>i.name);
+ if(!distId||!distById(distId)||!customerName||!customerPhone||!rows.length){
+  alert('أكمل اختيار توزيعة صحيحة وبيانات العميل والهاتف وأضف صنفًا واحدًا على الأقل');
+  return;
+ }
+ const total=rows.reduce((a,i)=>a+i.qty*i.price,0);
+ const data={distId,customerName,customerPhone,customerGender:val('customerGender'),sort:num(val('orderSort')),deliveryWindow:val('deliveryWindow'),address:val('customerAddress'),note:val('customerNote'),items:rows,collect:total};
+ if(editingOrderId){
+  const o=db.orders.find(x=>x.id===editingOrderId);if(!o)return;Object.assign(o,data);
+ }else db.orders.push({id:uid('o'),...data,status:'open',notified:false,treasuryId:'',cashReceived:0,returnNote:'',deliveryNote:'',createdAt:new Date().toISOString()});
+ saveDB();closeModal('orderModal');
+}
+function deleteOrder(id){
+ const o=db.orders.find(x=>x.id===id);if(!o)return;
+ let extra='';
+ if(o.status==='exported')extra='⚠️ هذا الأوردر تم تصديره بالفعل للسيستم الرئيسي.';
+ else if(o.status==='delivered'&&o.cashReceived)extra='سيتم أيضًا إزالة تحصيله ('+money(o.cashReceived)+') من الخزينة.';
+ if(!warnDelete('أوردر العميل "'+o.customerName+'"',extra))return;
+ db.orders=db.orders.filter(x=>x.id!==id);
+ saveDB();
+}
+function orderCard(o,mode='admin'){
+ const d=distById(o.distId),c=userById(d?.courierId), total=o.items.reduce((a,i)=>a+i.qty*i.price,0);
+ const itemHtml=o.items.map(i=>`<div class="item-row"><span>${esc(i.name)}</span><span>${i.qty}</span><span>${money(i.price)}</span><b>${money(i.qty*i.price)}</b></div>`).join('');
+ let buttons='';
+ if(mode==='courier' && o.status==='open') buttons=`<button class="btn success" onclick="finishOrder('${o.id}')">✓ تم التوصيل</button><button class="btn" onclick="openOrderDetails('${o.id}')">تعديل/تحصيل</button>`;
+ if(mode==='admin' && o.status==='open') buttons=`<button class="btn primary small" onclick="sendWhatsApp('${o.id}')">${o.notified?'تم التنبيه ✓':'تنبيه العميل عبر واتساب'}</button><button class="btn small" onclick="openOrderModal('${o.id}')">تعديل</button><button class="btn small" onclick="openOrderDetails('${o.id}')">تفاصيل</button><button class="btn small danger" onclick="deleteOrder('${o.id}')">حذف</button>`;
+ if(mode==='admin' && o.status==='delivered') buttons=`<button class="btn small" onclick="openOrderDetails('${o.id}')">مراجعة</button><button class="btn warning small" onclick="exportOrder('${o.id}')">تم التصدير</button><button class="btn small" onclick="openOrderModal('${o.id}')">تعديل</button><button class="btn small danger" onclick="deleteOrder('${o.id}')">حذف</button>`;
+ if(mode==='admin' && o.status==='exported') buttons=`<button class="btn small" onclick="openOrderDetails('${o.id}')">عرض التفاصيل</button><button class="btn small" onclick="openOrderModal('${o.id}')">تعديل</button><button class="btn small danger" onclick="deleteOrder('${o.id}')">حذف</button>`;
+ if(mode==='courier' && o.status==='delivered') buttons=`<button class="btn small" onclick="openOrderDetails('${o.id}')">عرض التفاصيل</button>`;
+ return `<div class="order-box"><div class="order-head"><div><span class="badge gray">ترتيب ${o.sort||'-'}</span> <span class="order-title">${esc(o.customerName)}</span> ${statusBadge(o.status)}</div><b>${money(total)}</b></div>
+ <div class="items">${itemHtml}</div>
+ <div class="order-info">
+ <div class="info"><b>الهاتف</b><span><a href="tel:${escAttr(o.customerPhone)}">${esc(o.customerPhone)}</a></span></div>
+ <div class="info"><b>العنوان</b><span>${esc(o.address||'-')}</span></div>
+ <div class="info"><b>المندوب</b><span>${esc(c?.name||'-')}</span></div>
+ <div class="info"><b>الوصول خلال</b><span>${esc(o.deliveryWindow||'-')}</span></div>
+ </div>
+ <div class="actions" style="margin-top:12px">${buttons}</div></div>`;
+}
+function filteredOrders(){
+ let arr=[...db.orders];const q=(document.getElementById('orderSearch')?.value||'').trim().toLowerCase(),st=document.getElementById('orderFilter')?.value||'all',df=document.getElementById('distFilter')?.value||'all';
+ if(q)arr=arr.filter(o=>o.customerName.toLowerCase().includes(q)||o.customerPhone.includes(q));if(st!=='all')arr=arr.filter(o=>o.status===st);if(df!=='all')arr=arr.filter(o=>o.distId===df);
+ return arr.sort((a,b)=>(a.sort||999)-(b.sort||999));
+}
+function renderOrders(){const el=document.getElementById('ordersList');if(!el)return;const arr=filteredOrders();el.innerHTML=arr.length?arr.map(o=>orderCard(o,'admin')).join(''):'<div class="card empty">لا توجد أوردرات مطابقة.</div>'}
+function renderDelivered(){const arr=db.orders.filter(o=>o.status==='delivered');document.getElementById('deliveredList').innerHTML=arr.length?arr.map(o=>orderCard(o,'admin')).join(''):'<div class="card empty">لا يوجد أوردرات تم توصيلها حتى الآن.</div>'}
+function renderExported(){const arr=db.orders.filter(o=>o.status==='exported');document.getElementById('exportedList').innerHTML=arr.length?arr.map(o=>orderCard(o,'admin')).join(''):'<div class="card empty">لا يوجد أوردرات تم تصديرها.</div>'}
 
-<!--------------------------------انتهاء السيكشن السابع  كامل-------------------------------------->
-<!---------------------------------بداية السيكشن الثامن كامل--------------------------------------->
-<div class="section8">                                              <!--section8-->
-      <div class="section8-img">                                    <!--section8-img-->
-          <div class="section8-cintenar">                           <!--section8-cintenar-->
-            <div class="section8-model1"></div>                     <!--section8-model1-->
-            <h1 class="section8-omer">Omer Khalid</h1>              <!--section8-omer-->
-            <h1 class="section8-business">Business Explorer</h1>    <!--section8-business-->
-            <p class="section8-top">Top-notch quality and very      <!--section8-top-->
-             practical features. The charging port is a life        <!--section8-top-->
-              saver during long trips</p>                           <!--section8-top-->
-            
-              
-            <div class="section8-model2"></div>                     <!--section8-model2-->
-            <h1 class="section8-Sarah">Sarah Ahmed</h1>             <!--section8-Sarah-->
-            <h1 class="section8-Traveler">Frequent Traveler</h1>    <!--section8-Traveler-->
-            <p class="section8-bags">Waymoure bags are incredibly   <!--section8-bags-->
-            durable and stylish. The best travel                    <!--section8-bags-->
-            companion I've ever ha                                  <!--section8-bags-->
-            saver during long trips</p>                             <!--section8-bags-->  
-         </div>                                                     <!--section8-cintenar-->
-      </div>                                                        <!--section8-img-->                                
-</div>                                                              <!--section8-->
-<!--------------------------------انتهاء السيكشن الثامن  كامل-------------------------------------->
-<!---------------------------------بداية السيكشن التاسع كامل--------------------------------------->
-<div class="section9">
-      <h1 class="section9-welcom">Our Team</h1>                     <!--section9-welcom-->
-      <div class="section9-line"></div>                             <!--section9-line-->
-      <div class="contenar-team">                                   <!--contenar-team-->
-            <div class="section9-card1">                            <!--section9-card1-->
-                  <div class="section9-member1"></div>              <!--section9-member1-->
-                  <h1 class="member1-name">Ahmed</h1>               <!--member1-name-->
-                  <h1 class="member1-Founder">Founder & CEO</h1>    <!--member1-Founder--> 
-                  <div class="cintenar-ico">                        <!--cintenar-ico-->
-                  <a href="#" class="social-icon fb"><i class="fab fa-facebook-f" id="card1-facebook"></i></a>
-                  <a href="#" class="social-icon li"><i class="fab fa-linkedin-in" id="card1-in"></i></a>
-                  <a href="#" class="social-icon tw"><i class="fab fa-twitter" id="card1-twitter"></i></a>      
-                  </div>                                            <!--cintenar-ico-->
-            </div>                                                  <!--section9-card1-->
-            
-            
-            <div class="section9-card2">                            <!--section9-card2-->
-                  <div class="section9-member2"></div>              <!--section9-member2-->
-                  <h1 class="member2-name">Omar</h1>                <!--member2-name-->
-                  <h1 class="member2-Lead">Lead Product Designer</h1><!--member1-Lead--> 
-                  <div class="cintenar2-ico">                        <!--cintenar2-ico-->
-                  <a href="#" class="social-icon fb"><i class="fab fa-facebook-f" id="card2-facebook"></i></a>
-                  <a href="#" class="social-icon li"><i class="fab fa-linkedin-in" id="card2-in"></i></a>
-                  <a href="#" class="social-icon tw"><i class="fab fa-twitter" id="card2-twitter"></i></a>      
-                  </div>                                            <!--cintenar2-ico-->                  
-            </div>                                                  <!--section9-card2-->
-            
-            
-            <div class="section9-card3">                            <!--section9-card3-->
-                  <div class="section9-member3"></div>              <!--section9-member3-->
-                  <h1 class="member3-name">Hassan</h1>              <!--member3-name-->
-                  <h1 class="member3-Head">Head of Logistics</h1>    <!--member1-Head--> 
-                  <div class="cintenar3-ico">                        <!--cintenar3-ico-->
-                  <a href="#" class="social-icon fb"><i class="fab fa-facebook-f" id="card3-facebook"></i></a>
-                  <a href="#" class="social-icon li"><i class="fab fa-linkedin-in" id="card3-in"></i></a>
-                  <a href="#" class="social-icon tw"><i class="fab fa-twitter" id="card3-twitter"></i></a>      
-                  </div>                                            <!--cintenar3-ico-->                     
-            </div>                                                  <!--section9-card3-->         
-      </div>                                                        <!--contenar-team-->
+function renderCourier(){
+ if(!currentUser||currentRole!=='courier')return;
+ const myDists=db.distributions.filter(d=>d.courierId===currentUser.id).sort((a,b)=>a.date.localeCompare(b.date));
+ document.getElementById('courierGreeting').textContent=`أهلاً ${currentUser.name} — هذه التوزيعات المسندة إليك فقط.`;
+ document.getElementById('courierDists').innerHTML=myDists.length?myDists.map(d=>{
+  const os=db.orders.filter(o=>o.distId===d.id&&o.status==='open').sort((a,b)=>(a.sort||999)-(b.sort||999));
+  return `<div class="card" style="margin-bottom:15px"><div class="section-head" style="margin:0 0 15px"><div><h3 style="margin:0 0 5px">${esc(d.name)}</h3><div class="muted">${esc(d.date)} · ${esc(d.route||'')}</div></div><span class="badge blue">${os.length} أوردر</span></div>${os.length?os.map(o=>orderCard(o,'courier')).join(''):'<div class="empty">تم إنهاء كل أوردرات هذه التوزيعة ✓</div>'}</div>`
+ }).join(''):'<div class="card empty">لا توجد توزيعات مسندة إليك.</div>';
+ const done=db.orders.filter(o=>o.status==='delivered'&&distById(o.distId)?.courierId===currentUser.id);
+ document.getElementById('courierDeliveredList').innerHTML=done.length?done.map(o=>orderCard(o,'courier')).join(''):'<div class="card empty">لا توجد أوردرات مكتملة.</div>';
+}
+function finishOrder(id){openOrderDetails(id,true)}
+function openOrderDetails(id,finish=false){
+ const o=db.orders.find(x=>x.id===id);if(!o)return;
+ const treasury=db.treasuries.map(t=>`<option value="${t.id}" ${o.treasuryId===t.id?'selected':''}>${esc(t.name)}</option>`).join('');
+ const cashDefault=(o.cashReceived||o.collect||0);
+ document.getElementById('detailsContent').innerHTML=`<div class="notice">العميل: <b>${esc(o.customerName)}</b> — <a href="tel:${escAttr(o.customerPhone)}">${esc(o.customerPhone)}</a></div>
+ <div class="items">${o.items.map(i=>`<div class="item-row"><span>${esc(i.name)}</span><span>${i.qty}</span><span>${money(i.price)}</span><b>${money(i.qty*i.price)}</b></div>`).join('')}</div>
+ <div class="form-grid">
+ <div class="field"><label>مبلغ التحصيل</label><input id="detailCash" class="num" type="text" inputmode="decimal" autocomplete="off" value="${escAttr(cashDefault)}"></div>
+ <div class="field"><label>الخزينة</label><select id="detailTreasury"><option value="">اختر الخزينة</option>${treasury}</select></div>
+ <div class="field"><label>حالة التحصيل</label><select id="detailCollectState"><option value="full" ${o.cashReceived>=o.collect?'selected':''}>تم التحصيل بالكامل</option><option value="partial">تحصيل جزئي</option><option value="none">لم يتم التحصيل</option></select></div>
+ <div class="field"><label>هل يوجد مرتجع؟</label><select id="detailReturn"><option value="">لا يوجد</option><option value="يوجد مرتجع" ${o.returnNote?'selected':''}>يوجد مرتجع</option></select></div>
+ <div class="field full"><label>ملاحظة المندوب / تفاصيل المرتجع</label><textarea id="detailNote">${esc(o.deliveryNote||o.returnNote||'')}</textarea></div>
+ </div>
+ <div class="actions" style="margin-top:16px">
+ <button class="btn primary" onclick="saveOrderDetails('${id}',${finish})">حفظ${finish?' وإنهاء الأوردر':''}</button>
+ ${o.status==='delivered'&&currentRole==='admin'?`<button class="btn warning" onclick="exportOrder('${id}');closeModal('detailsModal')">تم التصدير للسيستم الرئيسي</button>`:''}
+ </div>`;
+ openModal('detailsModal');
+}
+function saveOrderDetails(id,finish){
+ const o=db.orders.find(x=>x.id===id);if(!o)return;
+ if(!finish&&o.status!=='open'&&currentRole==='admin'&&!warnEdit('تحصيل أوردر "'+o.customerName+'" (سيتغير رصيد الخزينة)'))return;
+ o.cashReceived=num(document.getElementById('detailCash').value);o.treasuryId=document.getElementById('detailTreasury').value;o.deliveryNote=document.getElementById('detailNote').value.trim();
+ o.returnNote=document.getElementById('detailReturn').value||'';
+ if(finish)o.status='delivered';
+ saveDB();closeModal('detailsModal');if(finish&&currentRole==='courier')showPage('courierHome');
+}
+function exportOrder(id){
+ const o=db.orders.find(x=>x.id===id);if(!o)return;
+ if(o.status!=='delivered'){alert('يجب إنهاء التوصيل أولاً.');return}
+ const t=db.treasuries.find(x=>x.id===o.treasuryId);
+ let msg='تأكيد نقل الأوردر إلى "تم التصدير"؟\n';
+ if((o.cashReceived||0)>0){
+  msg+=t?'\nسيتم خصم '+money(o.cashReceived)+' من رصيد "'+t.name+'".':'\n⚠️ لم يتم تحديد خزينة لهذا الأوردر، ولن يُخصم المبلغ من أي خزينة.';
+ }
+ if(confirm(msg)){o.status='exported';o.exportedAt=new Date().toISOString();saveDB()}
+}
+function sendWhatsApp(id){
+ const o=db.orders.find(x=>x.id===id);if(!o)return;
+ const d=distById(o.distId),c=userById(d?.courierId);
+ const greeting=o.customerGender==='أنثى'?'أستاذة':'أستاذ';
+ const items=o.items.map(i=>`${i.name} × ${i.qty} — ${money(i.price*i.qty)}`).join('%0A');
+ const msg=`السلام عليكم ${greeting} ${o.customerName}%0A%0Aبنبلغ حضرتك إن الأوردر المطلوب من معرض إسلام بشندي:%0A${items}%0A%0Aإجمالي الأوردر: ${money(o.collect)}%0Aهيكون مع حضرتك خلال: ${o.deliveryWindow||'الوقت المتفق عليه'}%0Aمندوب التوصيل: ${c?.name||'مندوب المعرض'}%0Aرقم المندوب: ${c?.phone||'غير متاح'}%0A%0Aشكرًا لاختيار معرض إسلام بشندي.`;
+ o.notified=true;saveDB();window.open(`https://wa.me/${normalizePhone(o.customerPhone)}?text=${msg}`,'_blank');
+}
+function normalizePhone(p){p=String(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='20'+p.slice(1);if(!p.startsWith('20'))p='20'+p;return p}
 
-</div><!--section9-->
-<!--------------------------------انتهاء السيكشن التاسع  كامل-------------------------------------->
-<!---------------------------------بداية السيكشن العاشر كامل--------------------------------------->
-<div class="section10">                                           <!--section10-->
-      <h1 class="section10-welcom">Travel Tips</h1>               <!--section10-welcom-->
-      <div class="section10-line"></div>                          <!--section10-line-->
-      <div class="section10-contenar-card">                       <!--section10-contenar-card-->
-            
-            <div class="section10-card1">                          <!--section10-card1-->
-                  <div class="section10-img1">                     <!--section10-img1-->
-                  <div class="section10-content-card1">            <!--section10-content-card1-->
-                           <h1 class="Organize">Organize</h1>      <!--Organize-->
-                           <h1 class="Save">Save</h1>              <!--Save-->
-                           <h1 class="Protect">Protect</h1>        <!--Protect-->
-                           <i class="fas fa-th-large" id="section10-card1-ico1"></i>
-                           <i class="fas fa-compress-arrows-alt" id="section10-card1-ico2"></i>
-                           <i class="fas fa-tshirt" id="section10-card1-ico3"></i>
-                           <h1 class="section10-pro">Pro Travel Edition</h1>
-                           <p class="section10-Designed">Designed with multiple compartments to organize your clothes</p>
-                           <button class="more">Read more</button>                        
-                        </div>                                    <!--section10-content-card1-->
-                  </div>                                          <!--section10-img1-->
-            </div>                                                <!--section10-card1-->
-            
-            
-            <div class="section10-card2">                         <!--section10-card2-->
-                  <div class="section10-img2">                    <!--section10-img2--> 
-                        <div class="section10-content-card2">     <!--section10-content-card1--> 
-                           <h1 class="Strength">Strength</h1>        <!--Strength-->
-                           <h1 class="Durability">Durability</h1>    <!--Durability-->
-                           <h1 class="Soft">Soft</h1>                <!--Soft-->  
-                           <i class="fas fa-fist-raised" id="section10-card2-ico1"></i>
-                           <i class="fas fa-dumbbell" id="section10-card2-ico2"></i>
-                           <i class="fas fa-feather-alt" id="section10-card2-ico3"></i>
-                           <h1 class="section10-Impact">Impact Protection</h1>
-                           <p class="section10-Made">Made from unbreakable materials with a global safety lock</p>
-                            <button class="more">Read more</button>                      
-                        </div>                                    <!--section10-content-card1-->                                              
-                  </div>                                          <!--section10-img2-->                  
-            </div>                                                <!--section10-card2-->
-            
-            
-            <div class="section10-card3">                         <!--section10-card3-->
-                   <div class="section10-img3">                   <!--section10-img3--> 
-                        <div class="section10-content-card3"> 
-                           <h1 class="Large">Large</h1>              <!--Large-->
-                           <h1 class="Medium">Medium</h1>            <!--Medium-->
-                           <h1 class="Small">Small</h1>              <!--Small-->
-                           <i class="fas fa-suitcase" id="section10-card3-ico1"></i>
-                           <i class="fas fa-briefcase" id="section10-card3-ico2"></i>
-                           <i class="fas fa-shopping-bag" id="section10-card3-ico3"></i>
-                           <h1 class="section10-Sizes">S / M / L Sizes</h1>
-                           <p class="section10-versatile">A versatile set that fits all your needs for long vacations</p>
-                           <button class="more">Read more</button>
-                        </div>                                    <!--section10-content-card3-->                         
-                   </div>                                         <!--section10-img3-->                      
-            </div>                                                <!--section10-card3-->
-      </div>                                                      <!--section10-contenar-card-->
-<!--------------------------------انتهاء السيكشن العاشر  كامل-------------------------------------->
-<!---------------------------------بداية السيكشن الاخير كامل--------------------------------------->
-<div class="siction11">
-      <div class="siction11-dashbord">
+/* ===== المستخدمين ===== */
+function openUserModal(id=null){
+ if(id){
+  const u=userById(id);if(!u)return;
+  if(!warnEdit('المستخدم "'+u.name+'"'))return;
+  editingUserId=id;
+  document.getElementById('uModalTitle').textContent='تعديل مستخدم';
+  document.getElementById('uName').value=u.name||'';document.getElementById('uPhone').value=u.phone||'';
+  document.getElementById('uUsername').value=u.username||'';document.getElementById('uPassword').value=u.password||'';
+  document.getElementById('uRole').value=u.role;document.getElementById('uActive').value=String(u.active);
+ }else{
+  editingUserId=null;
+  document.getElementById('uModalTitle').textContent='إضافة مستخدم';
+  ['uName','uPhone','uUsername','uPassword'].forEach(k=>document.getElementById(k).value='');
+  document.getElementById('uRole').value='courier';document.getElementById('uActive').value='true';
+ }
+ openModal('userModal');
+}
+function saveUser(){
+ const name=val('uName'),phone=val('uPhone'),username=val('uUsername'),password=document.getElementById('uPassword').value.trim(),role=val('uRole'),active=val('uActive')==='true';
+ if(!name||!username||!password){alert('أكمل الاسم واسم الدخول وكلمة المرور');return}
+ if(db.users.some(u=>u.username===username&&u.id!==editingUserId)){alert('اسم الدخول مستخدم بالفعل');return}
+ if(editingUserId){
+  const u=userById(editingUserId);if(!u)return;
+  if(u.id===currentUser?.id&&(!active||role!=='admin')){alert('لا يمكنك إيقاف حسابك الحالي أو تغيير نوعه');return}
+  Object.assign(u,{name,phone,username,password,role,active});
+  if(u.id===currentUser?.id){document.getElementById('userName').textContent=u.name;document.getElementById('avatar').textContent=u.name.charAt(0)}
+ }else db.users.push({id:uid('u'),name,phone,username,password,role,active});
+ saveDB();closeModal('userModal');
+}
+function toggleUser(id){const u=userById(id);if(!u)return;if(u.id===currentUser?.id){alert('لا يمكنك إيقاف المستخدم الذي دخلت به الآن');return}u.active=!u.active;saveDB()}
+function deleteUser(id){
+ const u=userById(id);if(!u)return;
+ if(id===currentUser?.id){alert('لا يمكنك حذف المستخدم الحالي');return}
+ const n=db.distributions.filter(d=>d.courierId===id).length;
+ if(!warnDelete('المستخدم "'+u.name+'"',n?'⚠️ هذا المستخدم مسند إليه '+n+' توزيعة وستصبح بدون مندوب.':''))return;
+ db.users=db.users.filter(x=>x.id!==id);saveDB();
+}
+function renderUsers(){
+ document.getElementById('usersTable').innerHTML=db.users.map(u=>`<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.phone)}</td><td>${esc(u.username)}</td><td><span class="badge ${u.role==='admin'?'blue':'gray'}">${roleText(u.role)}</span></td><td>${u.active?'<span class="badge green">نشط</span>':'<span class="badge red">متوقف</span>'}</td><td><button class="btn small" onclick="openUserModal('${u.id}')">تعديل</button> <button class="btn small" onclick="toggleUser('${u.id}')">${u.active?'إيقاف':'تفعيل'}</button> <button class="btn small danger" onclick="deleteUser('${u.id}')">حذف</button></td></tr>`).join('')
+}
 
-      </div><!--siction11-dashbord-->
-        <div class="contenar-ico">
-               <a href="#" class="icon-circle"><i class="fab fa-facebook-f" id="siction11-ico"></i></a>
-               <a href="#" class="icon-circle"><i class="fab fa-twitter" id="siction11-ico"></i></a>
-               <a href="#" class="icon-circle"><i class="fab fa-youtube" id="siction11-ico"></i></a>
-               <a href="#" class="icon-circle"><i class="fab fa-linkedin-in" id="siction11-ico"></i></a>
-               <a href="#" class="icon-circle"><i class="fab fa-instagram" id="siction11-ico"></i></a>
-               <a href="#" class="icon-circle">
-      </div><!--contenar-ico-->
-      <p class="copyright-text">© 2021 . ALL RIGHT RESERVED BY COLORLIB</p>
-</div><!--siction11-->
-</div><!--section10-->
+/* ===== الخزائن ===== */
+function openTreasuryModal(id=null){
+ if(id){
+  const t=db.treasuries.find(x=>x.id===id);if(!t)return;
+  if(!warnEdit('الخزينة "'+t.name+'"'))return;
+  editingTreasuryId=id;
+  document.getElementById('tModalTitle').textContent='تعديل خزينة';
+  document.getElementById('tName').value=t.name||'';document.getElementById('tDesc').value=t.desc||'';
+ }else{
+  editingTreasuryId=null;
+  document.getElementById('tModalTitle').textContent='إضافة خزينة';
+  document.getElementById('tName').value='';document.getElementById('tDesc').value='';
+ }
+ openModal('treasuryModal');
+}
+function saveTreasury(){
+ const name=val('tName');if(!name){alert('اكتب اسم الخزينة');return}
+ if(editingTreasuryId){const t=db.treasuries.find(x=>x.id===editingTreasuryId);if(t){t.name=name;t.desc=val('tDesc')}}
+ else db.treasuries.push({id:uid('t'),name,desc:val('tDesc')});
+ saveDB();closeModal('treasuryModal');
+}
+function deleteTreasury(id){
+ const t=db.treasuries.find(x=>x.id===id);if(!t)return;
+ const n=db.orders.filter(o=>o.treasuryId===id).length;
+ if(!warnDelete('الخزينة "'+t.name+'"',n?'⚠️ مرتبط بها '+n+' أوردر وسيتم فك ارتباطهم بها.':''))return;
+ db.orders.forEach(o=>{if(o.treasuryId===id)o.treasuryId=''});
+ db.treasuries=db.treasuries.filter(x=>x.id!==id);saveDB();
+}
+function treasuryStats(id){
+ const os=db.orders.filter(o=>o.treasuryId===id);
+ const collected=os.filter(o=>o.status==='delivered').reduce((a,o)=>a+(o.cashReceived||0),0);
+ const exported=os.filter(o=>o.status==='exported').reduce((a,o)=>a+(o.cashReceived||0),0);
+ return {balance:collected,exported};
+}
+function renderTreasuries(){
+ document.getElementById('treasuryList').innerHTML=db.treasuries.map(t=>{
+  const s=treasuryStats(t.id);
+  return `<div class="card"><h3 style="margin-top:0">${esc(t.name)}</h3><div class="muted">${esc(t.desc||'')}</div>
+  <div style="margin-top:12px"><b style="font-size:22px">${money(s.balance)}</b><div class="muted">الرصيد الحالي (تحصيلات لم تُصدَّر بعد)</div></div>
+  <div style="margin-top:10px"><b>${money(s.exported)}</b><div class="muted">تم خصمه بعد التصدير للسيستم الرئيسي</div></div>
+  <div class="actions" style="margin-top:12px"><button class="btn small" onclick="openTreasuryModal('${t.id}')">تعديل</button><button class="btn small danger" onclick="deleteTreasury('${t.id}')">حذف</button></div></div>`;
+ }).join('')||'<div class="card empty">لا توجد خزائن.</div>';
+}
+
+/* ===== النسخ الاحتياطي ===== */
+function backupExport(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`islam-bashandy-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);
+}
+function restoreBackup(e){
+ const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!x.users||!x.orders||!x.distributions)throw 0;if(!x.treasuries)x.treasuries=[];if(confirm('⚠️ تحذير: سيتم استبدال كل البيانات الحالية بالنسخة المختارة.\nهل تريد المتابعة؟')){db=x;saveDB();alert('تم الاسترجاع بنجاح')}}catch(err){alert('ملف النسخة غير صالح')}};reader.readAsText(file)
+}
+function refreshAll(){
+ if(!currentUser)return;
+ renderDists();fillDistSelects();renderOrders();renderDelivered();renderExported();renderUsers();renderTreasuries();renderCourier();
+ document.getElementById('sDists').textContent=db.distributions.filter(d=>d.date===new Date().toISOString().slice(0,10)).length;
+ document.getElementById('sOpen').textContent=db.orders.filter(o=>o.status==='open').length;
+ document.getElementById('sDelivered').textContent=db.orders.filter(o=>o.status==='delivered').length;
+ document.getElementById('sExported').textContent=db.orders.filter(o=>o.status==='exported').length;
+}
+function val(id){return document.getElementById(id).value.trim()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function escAttr(s){return esc(s)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))});
+</script>
 </body>
 </html>
